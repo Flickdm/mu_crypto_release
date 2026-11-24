@@ -5,13 +5,33 @@
 [![Host-Based Unit Tests](https://github.com/microsoft/mu_crypto_release/actions/workflows/host-based-test-runner.yml/badge.svg?branch=main)](https://github.com/microsoft/mu_crypto_release/actions/workflows/host-based-test-runner.yml)
 [![CodeQL](https://github.com/microsoft/mu_crypto_release/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/microsoft/mu_crypto_release/actions/workflows/codeql.yml)
 [![Coverage](https://github.com/microsoft/mu_crypto_release/actions/workflows/coverage.yml/badge.svg?branch=main)](https://github.com/microsoft/mu_crypto_release/actions/workflows/coverage.yml)
-[![OpenSSL](https://img.shields.io/badge/OpenSSL-4.1.0-blue)](https://github.com/openssl/openssl/releases/tag/openssl-4.1.0)
+[![OpenSSL](https://img.shields.io/badge/OpenSSL-composite_experiment-orange)](https://github.com/openssl/openssl/pull/32886)
 [![Mbed TLS](https://img.shields.io/badge/Mbed_TLS-3.6.5-blue)](https://github.com/Mbed-TLS/mbedtls/releases/tag/v3.6.5)
 
 This repository hosts the cryptographic library packages for [Project Mu](https://microsoft.github.io/mu/).
 It decomposes the monolithic [CryptoPkg](https://github.com/tianocore/edk2/tree/master/CryptoPkg) into
 independent, backend-specific packages so that each crypto implementation can be built, tested, and
 maintained separately.
+
+## Experimental composite test branch
+
+This branch is based on Microsoft `main` at
+`053c41e8` and pins EntrustCorporation's `reduced-combinations` OpenSSL branch
+at `afb33e38e95aadcf083c66afcb365b54bed48f15` (OpenSSL 4.2.0-dev,
+[OpenSSL PR #32886](https://github.com/openssl/openssl/pull/32886)).
+It is an unmerged, non-production experiment, not an official OpenSSL release.
+
+The UEFI provider registers the four combinations present at that commit:
+
+- `ML-DSA-44-RSA2048-PSS-SHA256`
+- `ML-DSA-44-ECDSA-P256-SHA256`
+- `ML-DSA-87-RSA4096-PSS-SHA512`
+- `ML-DSA-87-ECDSA-P384-SHA512`
+
+The PR description's older ML-DSA-65 combinations are not present at this pin.
+RSA combinations are also available in no-EC library instances.
+Fork prerelease binaries and local ext_dep overrides are for testing only.
+Do not deploy them as production crypto or replace production dependency pins.
 
 ## Repository Structure
 

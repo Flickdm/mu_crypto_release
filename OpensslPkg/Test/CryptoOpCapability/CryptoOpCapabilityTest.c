@@ -108,6 +108,38 @@ PssUnavailable (
   return Result;
 }
 
+STATIC
+UNIT_TEST_STATUS
+EFIAPI
+CompositeAvailable (
+  IN UNIT_TEST_CONTEXT  Context
+  )
+{
+  CONST CHAR8    *Algorithms[] = {
+    "ML-DSA-44-RSA2048-PSS-SHA256",
+    "ML-DSA-87-RSA4096-PSS-SHA512",
+ #ifndef OPENSSL_NO_EC
+    "ML-DSA-44-ECDSA-P256-SHA256",
+    "ML-DSA-87-ECDSA-P384-SHA512",
+ #endif
+  };
+  EVP_SIGNATURE  *Signature;
+  EVP_PKEY_CTX   *KeyContext;
+  UINTN          Index;
+  BOOLEAN        Available;
+
+  for (Index = 0; Index < ARRAY_SIZE (Algorithms); Index++) {
+    Signature  = EVP_SIGNATURE_fetch (NULL, Algorithms[Index], NULL);
+    KeyContext = EVP_PKEY_CTX_new_from_name (NULL, Algorithms[Index], NULL);
+    Available  = (Signature != NULL) && (KeyContext != NULL);
+    EVP_SIGNATURE_free (Signature);
+    EVP_PKEY_CTX_free (KeyContext);
+    UT_ASSERT_TRUE (Available);
+  }
+
+  return UNIT_TEST_PASSED;
+}
+
 /**
   Run the OpenSSL-specific capability reporting regression tests.
 
@@ -141,6 +173,10 @@ main (
 
   if (!EFI_ERROR (Status)) {
     Status = AddTestCase (Suite, "Do not report PSS when no provider matches", "Unavailable", PssUnavailable, NULL, NULL, NULL);
+  }
+
+  if (!EFI_ERROR (Status)) {
+    Status = AddTestCase (Suite, "Expose composite signatures and key management", "Composite", CompositeAvailable, NULL, NULL, NULL);
   }
 
   if (!EFI_ERROR (Status)) {

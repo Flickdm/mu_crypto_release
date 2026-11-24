@@ -10,10 +10,9 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 #define CRYPTO_CRT_STDIO_H_
 #include <CrtLibSupport.h>
 
-//
-// only use in Mbedlts. The Openssl has defined them internally.
-//
-#ifndef OPENSSL_SYS_UEFI
+#ifdef OPENSSL_SYS_UEFI
+  #include <openssl/e_os2.h>
+#else
 typedef INT8    int8_t;
 typedef UINT8   uint8_t;
 typedef INT16   int16_t;

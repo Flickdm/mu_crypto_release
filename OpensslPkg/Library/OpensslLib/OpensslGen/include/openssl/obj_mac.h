@@ -1973,6 +1973,26 @@
 #define NID_id_alg_unsigned             1503
 #define OBJ_id_alg_unsigned             OBJ_id_alg,36L
 
+#define SN_ML_DSA_44_RSA2048_PSS_SHA256         "id-mldsa44-rsa2048-pss-sha256"
+#define LN_ML_DSA_44_RSA2048_PSS_SHA256         "ML-DSA-44-RSA2048-PSS-SHA256"
+#define NID_ML_DSA_44_RSA2048_PSS_SHA256                1505
+#define OBJ_ML_DSA_44_RSA2048_PSS_SHA256                OBJ_id_alg,37L
+
+#define SN_ML_DSA_44_ECDSA_P256_SHA256          "id-mldsa44-ecdsa-p256-sha256"
+#define LN_ML_DSA_44_ECDSA_P256_SHA256          "ML-DSA-44-ECDSA-P256-SHA256"
+#define NID_ML_DSA_44_ECDSA_P256_SHA256         1506
+#define OBJ_ML_DSA_44_ECDSA_P256_SHA256         OBJ_id_alg,40L
+
+#define SN_ML_DSA_87_ECDSA_P384_SHA512          "id-mldsa87-ecdsa-p384-sha512"
+#define LN_ML_DSA_87_ECDSA_P384_SHA512          "ML-DSA-87-ECDSA-P384-SHA512"
+#define NID_ML_DSA_87_ECDSA_P384_SHA512         1507
+#define OBJ_ML_DSA_87_ECDSA_P384_SHA512         OBJ_id_alg,49L
+
+#define SN_ML_DSA_87_RSA4096_PSS_SHA512         "id-mldsa87-rsa4096-pss-sha512"
+#define LN_ML_DSA_87_RSA4096_PSS_SHA512         "ML-DSA-87-RSA4096-PSS-SHA512"
+#define NID_ML_DSA_87_RSA4096_PSS_SHA512                1508
+#define OBJ_ML_DSA_87_RSA4096_PSS_SHA512                OBJ_id_alg,53L
+
 #define SN_id_cmc_statusInfo            "id-cmc-statusInfo"
 #define NID_id_cmc_statusInfo           327
 #define OBJ_id_cmc_statusInfo           OBJ_id_cmc,1L
@@ -3104,6 +3124,10 @@
 #define OBJ_nistAlgorithms              OBJ_csor,4L
 
 #define OBJ_aes         OBJ_nistAlgorithms,1L
+
+#define SN_id_aes               "id-aes"
+#define NID_id_aes              1504
+#define OBJ_id_aes              OBJ_nistAlgorithms,1L
 
 #define SN_aes_128_ecb          "AES-128-ECB"
 #define LN_aes_128_ecb          "aes-128-ecb"

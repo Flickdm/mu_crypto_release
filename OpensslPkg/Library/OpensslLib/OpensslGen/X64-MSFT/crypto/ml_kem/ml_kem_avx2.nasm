@@ -1,0 +1,1611 @@
+default rel
+%define XMMWORD
+%define YMMWORD
+%define ZMMWORD
+section .text code align=64
+
+EXTERN  OPENSSL_ia32cap_P
+global  mlkem_avx2_capable
+
+ALIGN   16
+mlkem_avx2_capable:
+        mov     eax,DWORD[((OPENSSL_ia32cap_P+8))]
+        and     eax,32
+        DB      0F3h,0C3h               ;repret
+$L$mlkem_avx2_capable_end:
+
+
+global  mlkem_ntt_avx2
+
+ALIGN   32
+mlkem_ntt_avx2:
+        vpbroadcastw    ymm4,WORD[$L$mlkem_q]
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[256+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[256+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[32+rcx]
+        vmovdqu ymm1,YMMWORD[288+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[32+rcx],ymm5
+        vmovdqu YMMWORD[288+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[64+rcx]
+        vmovdqu ymm1,YMMWORD[320+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[64+rcx],ymm5
+        vmovdqu YMMWORD[320+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[96+rcx]
+        vmovdqu ymm1,YMMWORD[352+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[96+rcx],ymm5
+        vmovdqu YMMWORD[352+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[128+rcx]
+        vmovdqu ymm1,YMMWORD[384+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[128+rcx],ymm5
+        vmovdqu YMMWORD[384+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[160+rcx]
+        vmovdqu ymm1,YMMWORD[416+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[160+rcx],ymm5
+        vmovdqu YMMWORD[416+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[192+rcx]
+        vmovdqu ymm1,YMMWORD[448+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[192+rcx],ymm5
+        vmovdqu YMMWORD[448+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[224+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_1]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_1+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[224+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[128+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_2]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_2+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[128+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[32+rcx]
+        vmovdqu ymm1,YMMWORD[160+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_2]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_2+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[32+rcx],ymm5
+        vmovdqu YMMWORD[160+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[64+rcx]
+        vmovdqu ymm1,YMMWORD[192+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_2]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_2+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[64+rcx],ymm5
+        vmovdqu YMMWORD[192+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[96+rcx]
+        vmovdqu ymm1,YMMWORD[224+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_2]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_2+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[96+rcx],ymm5
+        vmovdqu YMMWORD[224+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[256+rcx]
+        vmovdqu ymm1,YMMWORD[384+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_3]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_3+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[256+rcx],ymm5
+        vmovdqu YMMWORD[384+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[288+rcx]
+        vmovdqu ymm1,YMMWORD[416+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_3]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_3+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[288+rcx],ymm5
+        vmovdqu YMMWORD[416+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[320+rcx]
+        vmovdqu ymm1,YMMWORD[448+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_3]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_3+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[320+rcx],ymm5
+        vmovdqu YMMWORD[448+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[352+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_3]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_3+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[352+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[64+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_4]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_4+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[64+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[32+rcx]
+        vmovdqu ymm1,YMMWORD[96+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_4]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_4+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[32+rcx],ymm5
+        vmovdqu YMMWORD[96+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[128+rcx]
+        vmovdqu ymm1,YMMWORD[192+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_5]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_5+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[128+rcx],ymm5
+        vmovdqu YMMWORD[192+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[160+rcx]
+        vmovdqu ymm1,YMMWORD[224+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_5]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_5+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[160+rcx],ymm5
+        vmovdqu YMMWORD[224+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[256+rcx]
+        vmovdqu ymm1,YMMWORD[320+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_6]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_6+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[256+rcx],ymm5
+        vmovdqu YMMWORD[320+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[288+rcx]
+        vmovdqu ymm1,YMMWORD[352+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_6]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_6+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[288+rcx],ymm5
+        vmovdqu YMMWORD[352+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[384+rcx]
+        vmovdqu ymm1,YMMWORD[448+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_7]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_7+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[384+rcx],ymm5
+        vmovdqu YMMWORD[448+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[416+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_7]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_7+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[416+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[32+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_8]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_8+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[32+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[64+rcx]
+        vmovdqu ymm1,YMMWORD[96+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_9]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_9+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[64+rcx],ymm5
+        vmovdqu YMMWORD[96+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[128+rcx]
+        vmovdqu ymm1,YMMWORD[160+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_10]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_10+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[128+rcx],ymm5
+        vmovdqu YMMWORD[160+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[192+rcx]
+        vmovdqu ymm1,YMMWORD[224+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_11]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_11+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[192+rcx],ymm5
+        vmovdqu YMMWORD[224+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[256+rcx]
+        vmovdqu ymm1,YMMWORD[288+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_12]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_12+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[256+rcx],ymm5
+        vmovdqu YMMWORD[288+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[320+rcx]
+        vmovdqu ymm1,YMMWORD[352+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_13]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_13+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[320+rcx],ymm5
+        vmovdqu YMMWORD[352+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[384+rcx]
+        vmovdqu ymm1,YMMWORD[416+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_14]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_14+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[384+rcx],ymm5
+        vmovdqu YMMWORD[416+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[448+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_root_15]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_root_15+2))]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vmovdqu YMMWORD[448+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        lea     rdx,[$L$mlkem_zetas_8]
+        xor     eax,eax
+$L$mlkem_stage_8:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vperm2i128      ymm1,ymm0,ymm0,0x11
+        vperm2i128      ymm0,ymm0,ymm0,0x00
+        vmovdqu ymm2,YMMWORD[rax*1+rdx]
+        vmovdqu ymm3,YMMWORD[512+rax*1+rdx]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vperm2i128      ymm1,ymm5,ymm0,0x20
+        vmovdqu YMMWORD[rax*1+rcx],ymm1
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_stage_8
+        lea     rdx,[$L$mlkem_zetas_4]
+        xor     eax,eax
+$L$mlkem_stage_4:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vpshufd ymm1,ymm0,0xee
+        vpshufd ymm0,ymm0,0x44
+        vmovdqu ymm2,YMMWORD[rax*1+rdx]
+        vmovdqu ymm3,YMMWORD[512+rax*1+rdx]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vpblendd        ymm1,ymm5,ymm0,0xcc
+        vmovdqu YMMWORD[rax*1+rcx],ymm1
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_stage_4
+        lea     rdx,[$L$mlkem_zetas_2]
+        xor     eax,eax
+$L$mlkem_stage_2:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vpshufd ymm1,ymm0,0xf5
+        vpshufd ymm0,ymm0,0xa0
+        vmovdqu ymm2,YMMWORD[rax*1+rdx]
+        vmovdqu ymm3,YMMWORD[512+rax*1+rdx]
+        vpmulhuw        ymm5,ymm1,ymm3
+        vpmullw ymm1,ymm1,ymm2
+        vpmullw ymm5,ymm5,ymm4
+        vpsubw  ymm1,ymm1,ymm5
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,ymm4
+        vpaddw  ymm0,ymm0,ymm4
+        vpblendd        ymm1,ymm5,ymm0,0xaa
+        vmovdqu YMMWORD[rax*1+rcx],ymm1
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_stage_2
+        vpbroadcastw    ymm2,WORD[$L$mlkem_barrett]
+        xor     eax,eax
+$L$mlkem_forward_reduce:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vpmulhuw        ymm1,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vpsubw  ymm1,ymm0,ymm4
+        vpminuw ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[rax*1+rcx],ymm0
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_forward_reduce
+        xor     rcx,rcx
+        vpxor   ymm0,ymm0,ymm0
+        vpxor   ymm1,ymm1,ymm1
+        vpxor   ymm2,ymm2,ymm2
+        vpxor   ymm3,ymm3,ymm3
+        vpxor   ymm4,ymm4,ymm4
+        vpxor   ymm5,ymm5,ymm5
+        vzeroupper
+        DB      0F3h,0C3h               ;repret
+$L$mlkem_ntt_avx2_end:
+
+global  mlkem_inverse_ntt_avx2
+
+ALIGN   32
+mlkem_inverse_ntt_avx2:
+        vpbroadcastw    ymm4,WORD[$L$mlkem_q]
+        lea     rdx,[$L$mlkem_invzetas_2]
+        xor     eax,eax
+$L$mlkem_invstage_2:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vpshufd ymm1,ymm0,0xf5
+        vpshufd ymm0,ymm0,0xa0
+        vmovdqu ymm2,YMMWORD[rax*1+rdx]
+        vmovdqu ymm3,YMMWORD[512+rax*1+rdx]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vpblendd        ymm1,ymm5,ymm0,0xaa
+        vmovdqu YMMWORD[rax*1+rcx],ymm1
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_invstage_2
+        lea     rdx,[$L$mlkem_invzetas_4]
+        xor     eax,eax
+$L$mlkem_invstage_4:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vpshufd ymm1,ymm0,0xee
+        vpshufd ymm0,ymm0,0x44
+        vmovdqu ymm2,YMMWORD[rax*1+rdx]
+        vmovdqu ymm3,YMMWORD[512+rax*1+rdx]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vpblendd        ymm1,ymm5,ymm0,0xcc
+        vmovdqu YMMWORD[rax*1+rcx],ymm1
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_invstage_4
+        lea     rdx,[$L$mlkem_invzetas_8]
+        xor     eax,eax
+$L$mlkem_invstage_8:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vperm2i128      ymm1,ymm0,ymm0,0x11
+        vperm2i128      ymm0,ymm0,ymm0,0x00
+        vmovdqu ymm2,YMMWORD[rax*1+rdx]
+        vmovdqu ymm3,YMMWORD[512+rax*1+rdx]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vperm2i128      ymm1,ymm5,ymm0,0x20
+        vmovdqu YMMWORD[rax*1+rcx],ymm1
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_invstage_8
+        vpbroadcastw    ymm2,WORD[$L$mlkem_barrett]
+        xor     eax,eax
+$L$mlkem_inverse_reduce:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vpmulhuw        ymm1,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vpsubw  ymm1,ymm0,ymm4
+        vpminuw ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[rax*1+rcx],ymm0
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_inverse_reduce
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[32+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_113]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_113+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[32+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[64+rcx]
+        vmovdqu ymm1,YMMWORD[96+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_114]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_114+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[64+rcx],ymm5
+        vmovdqu YMMWORD[96+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[128+rcx]
+        vmovdqu ymm1,YMMWORD[160+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_115]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_115+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[128+rcx],ymm5
+        vmovdqu YMMWORD[160+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[192+rcx]
+        vmovdqu ymm1,YMMWORD[224+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_116]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_116+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[192+rcx],ymm5
+        vmovdqu YMMWORD[224+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[256+rcx]
+        vmovdqu ymm1,YMMWORD[288+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_117]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_117+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[256+rcx],ymm5
+        vmovdqu YMMWORD[288+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[320+rcx]
+        vmovdqu ymm1,YMMWORD[352+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_118]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_118+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[320+rcx],ymm5
+        vmovdqu YMMWORD[352+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[384+rcx]
+        vmovdqu ymm1,YMMWORD[416+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_119]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_119+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[384+rcx],ymm5
+        vmovdqu YMMWORD[416+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[448+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_120]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_120+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[448+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[64+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_121]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_121+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[64+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[32+rcx]
+        vmovdqu ymm1,YMMWORD[96+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_121]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_121+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[32+rcx],ymm5
+        vmovdqu YMMWORD[96+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[128+rcx]
+        vmovdqu ymm1,YMMWORD[192+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_122]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_122+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[128+rcx],ymm5
+        vmovdqu YMMWORD[192+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[160+rcx]
+        vmovdqu ymm1,YMMWORD[224+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_122]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_122+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[160+rcx],ymm5
+        vmovdqu YMMWORD[224+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[256+rcx]
+        vmovdqu ymm1,YMMWORD[320+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_123]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_123+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[256+rcx],ymm5
+        vmovdqu YMMWORD[320+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[288+rcx]
+        vmovdqu ymm1,YMMWORD[352+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_123]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_123+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[288+rcx],ymm5
+        vmovdqu YMMWORD[352+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[384+rcx]
+        vmovdqu ymm1,YMMWORD[448+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_124]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_124+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[384+rcx],ymm5
+        vmovdqu YMMWORD[448+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[416+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_124]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_124+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_twice_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[416+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[128+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_125]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_125+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[128+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[32+rcx]
+        vmovdqu ymm1,YMMWORD[160+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_125]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_125+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[32+rcx],ymm5
+        vmovdqu YMMWORD[160+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[64+rcx]
+        vmovdqu ymm1,YMMWORD[192+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_125]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_125+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[64+rcx],ymm5
+        vmovdqu YMMWORD[192+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[96+rcx]
+        vmovdqu ymm1,YMMWORD[224+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_125]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_125+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[96+rcx],ymm5
+        vmovdqu YMMWORD[224+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[256+rcx]
+        vmovdqu ymm1,YMMWORD[384+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_126]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_126+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[256+rcx],ymm5
+        vmovdqu YMMWORD[384+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[288+rcx]
+        vmovdqu ymm1,YMMWORD[416+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_126]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_126+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[288+rcx],ymm5
+        vmovdqu YMMWORD[416+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[320+rcx]
+        vmovdqu ymm1,YMMWORD[448+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_126]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_126+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[320+rcx],ymm5
+        vmovdqu YMMWORD[448+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[352+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_126]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_126+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_four_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[352+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[rcx]
+        vmovdqu ymm1,YMMWORD[256+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[rcx],ymm5
+        vmovdqu YMMWORD[256+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[32+rcx]
+        vmovdqu ymm1,YMMWORD[288+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[32+rcx],ymm5
+        vmovdqu YMMWORD[288+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[64+rcx]
+        vmovdqu ymm1,YMMWORD[320+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[64+rcx],ymm5
+        vmovdqu YMMWORD[320+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[96+rcx]
+        vmovdqu ymm1,YMMWORD[352+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[96+rcx],ymm5
+        vmovdqu YMMWORD[352+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[128+rcx]
+        vmovdqu ymm1,YMMWORD[384+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[128+rcx],ymm5
+        vmovdqu YMMWORD[384+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[160+rcx]
+        vmovdqu ymm1,YMMWORD[416+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[160+rcx],ymm5
+        vmovdqu YMMWORD[416+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[192+rcx]
+        vmovdqu ymm1,YMMWORD[448+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[192+rcx],ymm5
+        vmovdqu YMMWORD[448+rcx],ymm0
+        vmovdqu ymm0,YMMWORD[224+rcx]
+        vmovdqu ymm1,YMMWORD[480+rcx]
+        vpbroadcastw    ymm2,WORD[$L$mlkem_invroot_127]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_invroot_127+2))]
+        vpaddw  ymm5,ymm0,ymm1
+        vpsubw  ymm0,ymm0,ymm1
+        vpaddw  ymm0,ymm0,YMMWORD[$L$mlkem_vec_eight_q]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[224+rcx],ymm5
+        vmovdqu YMMWORD[480+rcx],ymm0
+        vpbroadcastw    ymm2,WORD[$L$mlkem_inverse_degree]
+        vpbroadcastw    ymm3,WORD[(($L$mlkem_inverse_degree+2))]
+        xor     eax,eax
+$L$mlkem_inverse_scale:
+        vmovdqu ymm0,YMMWORD[rax*1+rcx]
+        vpmulhuw        ymm1,ymm0,ymm3
+        vpmullw ymm0,ymm0,ymm2
+        vpmullw ymm1,ymm1,ymm4
+        vpsubw  ymm0,ymm0,ymm1
+        vpsubw  ymm1,ymm0,ymm4
+        vpminuw ymm0,ymm0,ymm1
+        vmovdqu YMMWORD[rax*1+rcx],ymm0
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_inverse_scale
+        xor     rcx,rcx
+        vpxor   ymm0,ymm0,ymm0
+        vpxor   ymm1,ymm1,ymm1
+        vpxor   ymm2,ymm2,ymm2
+        vpxor   ymm3,ymm3,ymm3
+        vpxor   ymm4,ymm4,ymm4
+        vpxor   ymm5,ymm5,ymm5
+        vzeroupper
+        DB      0F3h,0C3h               ;repret
+$L$mlkem_inverse_ntt_avx2_end:
+
+global  mlkem_basemul_acc_avx2
+
+ALIGN   32
+mlkem_basemul_acc_avx2:
+        mov     r10,rcx
+        mov     r11,rdx
+        lea     rdx,[$L$mlkem_modroots]
+        xor     eax,eax
+$L$mlkem_basemul_acc_avx2_block:
+        vpxor   ymm0,ymm0,ymm0
+        vpxor   ymm1,ymm1,ymm1
+        mov     ecx,r9d
+$L$mlkem_basemul_acc_avx2_rank:
+        vmovdqu ymm2,YMMWORD[rax*1+r11]
+        vmovdqu ymm3,YMMWORD[rax*1+r8]
+        vmovdqu ymm4,YMMWORD[rax*2+rdx]
+        vpmullw ymm4,ymm4,ymm2
+        vmovdqu ymm5,YMMWORD[32+rax*2+rdx]
+        vpmulhuw        ymm5,ymm5,ymm2
+        vpmullw ymm5,ymm5,YMMWORD[$L$mlkem_vec_q]
+        vpsubw  ymm4,ymm4,ymm5
+        vpmaddwd        ymm5,ymm4,ymm3
+        vpaddd  ymm0,ymm0,ymm5
+        vpshufb ymm5,ymm3,YMMWORD[$L$mlkem_swap_pairs]
+        vpmaddwd        ymm5,ymm2,ymm5
+        vpaddd  ymm1,ymm1,ymm5
+        add     r11,512
+        add     r8,512
+        dec     ecx
+        jnz     NEAR $L$mlkem_basemul_acc_avx2_rank
+        mov     ecx,r9d
+        shl     rcx,9
+        sub     r11,rcx
+        sub     r8,rcx
+
+        vpmulld ymm4,ymm0,YMMWORD[$L$mlkem_vec_qinv]
+        vpand   ymm4,ymm4,YMMWORD[$L$mlkem_vec_mask16]
+        vpmulld ymm4,ymm4,YMMWORD[$L$mlkem_vec_q32]
+        vpaddd  ymm0,ymm0,ymm4
+        vpsrld  ymm0,ymm0,16
+        vpsubd  ymm4,ymm0,YMMWORD[$L$mlkem_vec_q32]
+        vpminud ymm0,ymm0,ymm4
+
+        vpmulld ymm4,ymm1,YMMWORD[$L$mlkem_vec_qinv]
+        vpand   ymm4,ymm4,YMMWORD[$L$mlkem_vec_mask16]
+        vpmulld ymm4,ymm4,YMMWORD[$L$mlkem_vec_q32]
+        vpaddd  ymm1,ymm1,ymm4
+        vpsrld  ymm1,ymm1,16
+        vpsubd  ymm4,ymm1,YMMWORD[$L$mlkem_vec_q32]
+        vpminud ymm1,ymm1,ymm4
+
+        vpackusdw       ymm2,ymm0,ymm1
+        vpshufb ymm2,ymm2,YMMWORD[$L$mlkem_interleave]
+        vpmulhuw        ymm3,ymm2,YMMWORD[$L$mlkem_vec_r_shoup]
+        vpmullw ymm2,ymm2,YMMWORD[$L$mlkem_vec_r]
+        vpmullw ymm3,ymm3,YMMWORD[$L$mlkem_vec_q]
+        vpsubw  ymm2,ymm2,ymm3
+        vpsubw  ymm3,ymm2,YMMWORD[$L$mlkem_vec_q]
+        vpminuw ymm2,ymm2,ymm3
+        vmovdqu YMMWORD[rax*1+r10],ymm2
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_basemul_acc_avx2_block
+        xor     r8,r8
+        xor     r10,r10
+        xor     r11,r11
+        xor     rdx,rdx
+        vpxor   ymm0,ymm0,ymm0
+        vpxor   ymm1,ymm1,ymm1
+        vpxor   ymm2,ymm2,ymm2
+        vpxor   ymm3,ymm3,ymm3
+        vpxor   ymm4,ymm4,ymm4
+        vpxor   ymm5,ymm5,ymm5
+        vzeroupper
+        DB      0F3h,0C3h               ;repret
+$L$mlkem_basemul_acc_avx2_end:
+
+global  mlkem_basemul_acc_transpose_add_avx2
+
+ALIGN   32
+mlkem_basemul_acc_transpose_add_avx2:
+        mov     r10,rcx
+        mov     r11,rdx
+        mov     r9d,r9d
+        shl     r9,9
+        lea     rdx,[$L$mlkem_modroots]
+        xor     eax,eax
+$L$mlkem_basemul_acc_transpose_add_avx2_block:
+        vpxor   ymm0,ymm0,ymm0
+        vpxor   ymm1,ymm1,ymm1
+        mov     rcx,r9
+        shr     rcx,9
+$L$mlkem_basemul_acc_transpose_add_avx2_rank:
+        vmovdqu ymm2,YMMWORD[rax*1+r11]
+        vmovdqu ymm3,YMMWORD[rax*1+r8]
+        vmovdqu ymm4,YMMWORD[rax*2+rdx]
+        vpmullw ymm4,ymm4,ymm2
+        vmovdqu ymm5,YMMWORD[32+rax*2+rdx]
+        vpmulhuw        ymm5,ymm5,ymm2
+        vpmullw ymm5,ymm5,YMMWORD[$L$mlkem_vec_q]
+        vpsubw  ymm4,ymm4,ymm5
+        vpmaddwd        ymm5,ymm4,ymm3
+        vpaddd  ymm0,ymm0,ymm5
+        vpshufb ymm5,ymm3,YMMWORD[$L$mlkem_swap_pairs]
+        vpmaddwd        ymm5,ymm2,ymm5
+        vpaddd  ymm1,ymm1,ymm5
+        add     r11,r9
+        add     r8,512
+        dec     ecx
+        jnz     NEAR $L$mlkem_basemul_acc_transpose_add_avx2_rank
+        mov     rcx,r9
+        shr     rcx,9
+        imul    rcx,r9
+        sub     r11,rcx
+        sub     r8,r9
+
+        vpmulld ymm4,ymm0,YMMWORD[$L$mlkem_vec_qinv]
+        vpand   ymm4,ymm4,YMMWORD[$L$mlkem_vec_mask16]
+        vpmulld ymm4,ymm4,YMMWORD[$L$mlkem_vec_q32]
+        vpaddd  ymm0,ymm0,ymm4
+        vpsrld  ymm0,ymm0,16
+        vpsubd  ymm4,ymm0,YMMWORD[$L$mlkem_vec_q32]
+        vpminud ymm0,ymm0,ymm4
+
+        vpmulld ymm4,ymm1,YMMWORD[$L$mlkem_vec_qinv]
+        vpand   ymm4,ymm4,YMMWORD[$L$mlkem_vec_mask16]
+        vpmulld ymm4,ymm4,YMMWORD[$L$mlkem_vec_q32]
+        vpaddd  ymm1,ymm1,ymm4
+        vpsrld  ymm1,ymm1,16
+        vpsubd  ymm4,ymm1,YMMWORD[$L$mlkem_vec_q32]
+        vpminud ymm1,ymm1,ymm4
+
+        vpackusdw       ymm2,ymm0,ymm1
+        vpshufb ymm2,ymm2,YMMWORD[$L$mlkem_interleave]
+        vpmulhuw        ymm3,ymm2,YMMWORD[$L$mlkem_vec_r_shoup]
+        vpmullw ymm2,ymm2,YMMWORD[$L$mlkem_vec_r]
+        vpmullw ymm3,ymm3,YMMWORD[$L$mlkem_vec_q]
+        vpsubw  ymm2,ymm2,ymm3
+        vpsubw  ymm3,ymm2,YMMWORD[$L$mlkem_vec_q]
+        vpminuw ymm2,ymm2,ymm3
+        vmovdqu ymm3,YMMWORD[rax*1+r10]
+        vpaddw  ymm2,ymm2,ymm3
+        vpsubw  ymm3,ymm2,YMMWORD[$L$mlkem_vec_q]
+        vpminuw ymm2,ymm2,ymm3
+        vmovdqu YMMWORD[rax*1+r10],ymm2
+        add     rax,32
+        cmp     rax,512
+        jb      NEAR $L$mlkem_basemul_acc_transpose_add_avx2_block
+        xor     r8,r8
+        xor     r10,r10
+        xor     r11,r11
+        xor     rdx,rdx
+        vpxor   ymm0,ymm0,ymm0
+        vpxor   ymm1,ymm1,ymm1
+        vpxor   ymm2,ymm2,ymm2
+        vpxor   ymm3,ymm3,ymm3
+        vpxor   ymm4,ymm4,ymm4
+        vpxor   ymm5,ymm5,ymm5
+        vzeroupper
+        DB      0F3h,0C3h               ;repret
+$L$mlkem_basemul_acc_transpose_add_avx2_end:
+
+
+section .rdata rdata align=8
+ALIGN   32
+$L$mlkem_q:
+        DD      3329
+$L$mlkem_twice_q:
+        DD      6658
+$L$mlkem_four_q:
+        DD      13316
+$L$mlkem_eight_q:
+        DD      26632
+$L$mlkem_barrett:
+        DD      19
+ALIGN   32
+$L$mlkem_vec_q:
+        DD      218172673,218172673,218172673,218172673,218172673,218172673,218172673,218172673
+ALIGN   32
+$L$mlkem_vec_twice_q:
+        DD      436345346,436345346,436345346,436345346,436345346,436345346,436345346,436345346
+ALIGN   32
+$L$mlkem_vec_four_q:
+        DD      872690692,872690692,872690692,872690692,872690692,872690692,872690692,872690692
+ALIGN   32
+$L$mlkem_vec_eight_q:
+        DD      1745381384,1745381384,1745381384,1745381384,1745381384,1745381384,1745381384,1745381384
+$L$mlkem_inverse_degree:
+        DD      4261416167
+$L$mlkem_root_1:
+        DD      2230650561
+$L$mlkem_root_2:
+        DD      3328576020
+$L$mlkem_root_3:
+        DD      4243328217
+$L$mlkem_root_4:
+        DD      3408595538
+$L$mlkem_root_5:
+        DD      812778102
+$L$mlkem_root_6:
+        DD      2447443817
+$L$mlkem_root_7:
+        DD      1094058832
+$L$mlkem_root_8:
+        DD      1370096678
+$L$mlkem_root_9:
+        DD      2475820927
+$L$mlkem_root_10:
+        DD      248971457
+$L$mlkem_root_11:
+        DD      1028260637
+$L$mlkem_root_12:
+        DD      3594390242
+$L$mlkem_root_13:
+        DD      4205907132
+$L$mlkem_root_14:
+        DD      734069305
+$L$mlkem_root_15:
+        DD      2252605138
+$L$mlkem_invroot_113:
+        DD      2042299951
+$L$mlkem_invroot_114:
+        DD      3560835784
+$L$mlkem_invroot_115:
+        DD      88997957
+$L$mlkem_invroot_116:
+        DD      700514847
+$L$mlkem_invroot_117:
+        DD      3266644452
+$L$mlkem_invroot_118:
+        DD      4045933632
+$L$mlkem_invroot_119:
+        DD      1819084162
+$L$mlkem_invroot_120:
+        DD      2924808411
+$L$mlkem_invroot_121:
+        DD      3200846257
+$L$mlkem_invroot_122:
+        DD      1847461272
+$L$mlkem_invroot_123:
+        DD      3482126987
+$L$mlkem_invroot_124:
+        DD      886309551
+$L$mlkem_invroot_125:
+        DD      51576872
+$L$mlkem_invroot_126:
+        DD      966329069
+$L$mlkem_invroot_127:
+        DD      2064254528
+ALIGN   32
+$L$mlkem_zetas_8:
+        DD      19398952,19398952,19398952,19398952,19398952,19398952,19398952,19398952
+        DD      160369039,160369039,160369039,160369039,160369039,160369039,160369039,160369039
+        DD      87754043,87754043,87754043,87754043,87754043,87754043,87754043,87754043
+        DD      96732612,96732612,96732612,96732612,96732612,96732612,96732612,96732612
+        DD      199625702,199625702,199625702,199625702,199625702,199625702,199625702,199625702
+        DD      3670072,3670072,3670072,3670072,3670072,3670072,3670072,3670072
+        DD      146802880,146802880,146802880,146802880,146802880,146802880,146802880,146802880
+        DD      87360821,87360821,87360821,87360821,87360821,87360821,87360821,87360821
+        DD      93455762,93455762,93455762,93455762,93455762,93455762,93455762,93455762
+        DD      137234478,137234478,137234478,137234478,137234478,137234478,137234478,137234478
+        DD      35062295,35062295,35062295,35062295,35062295,35062295,35062295,35062295
+        DD      188877634,188877634,188877634,188877634,188877634,188877634,188877634,188877634
+        DD      156830041,156830041,156830041,156830041,156830041,156830041,156830041,156830041
+        DD      188681023,188681023,188681023,188681023,188681023,188681023,188681023,188681023
+        DD      129370038,129370038,129370038,129370038,129370038,129370038,129370038,129370038
+        DD      53805877,53805877,53805877,53805877,53805877,53805877,53805877,53805877
+        DD      381884099,381884099,381884099,381884099,381884099,381884099,381884099,381884099
+        DD      3157048364,3157048364,3157048364,3157048364,3157048364,3157048364,3157048364,3157048364
+        DD      1727555320,1727555320,1727555320,1727555320,1727555320,1727555320,1727555320,1727555320
+        DD      1904308609,1904308609,1904308609,1904308609,1904308609,1904308609,1904308609,1904308609
+        DD      3929860668,3929860668,3929860668,3929860668,3929860668,3929860668,3929860668,3929860668
+        DD      72221774,72221774,72221774,72221774,72221774,72221774,72221774,72221774
+        DD      2889985089,2889985089,2889985089,2889985089,2889985089,2889985089,2889985089,2889985089
+        DD      1719756417,1719756417,1719756417,1719756417,1719756417,1719756417,1719756417,1719756417
+        DD      1839754664,1839754664,1839754664,1839754664,1839754664,1839754664,1839754664,1839754664
+        DD      2701631751,2701631751,2701631751,2701631751,2701631751,2701631751,2701631751,2701631751
+        DD      690235684,690235684,690235684,690235684,690235684,690235684,690235684,690235684
+        DD      3718307232,3718307232,3718307232,3718307232,3718307232,3718307232,3718307232,3718307232
+        DD      3087382533,3087382533,3087382533,3087382533,3087382533,3087382533,3087382533,3087382533
+        DD      3714440549,3714440549,3714440549,3714440549,3714440549,3714440549,3714440549,3714440549
+        DD      2546767820,2546767820,2546767820,2546767820,2546767820,2546767820,2546767820,2546767820
+        DD      1059208994,1059208994,1059208994,1059208994,1059208994,1059208994,1059208994,1059208994
+ALIGN   32
+$L$mlkem_zetas_4:
+        DD      18940193,18940193,18940193,18940193,21692747,21692747,21692747,21692747
+        DD      213191861,213191861,213191861,213191861,115082972,115082972,115082972,115082972
+        DD      78447789,78447789,78447789,78447789,150997248,150997248,150997248,150997248
+        DD      149227749,149227749,149227749,149227749,134678535,134678535,134678535,134678535
+        DD      42599050,42599050,42599050,42599050,129566649,129566649,129566649,129566649
+        DD      164694481,164694481,164694481,164694481,41419384,41419384,41419384,41419384
+        DD      187763505,187763505,187763505,187763505,2162721,2162721,2162721,2162721
+        DD      86508840,86508840,86508840,86508840,125503355,125503355,125503355,125503355
+        DD      151980303,151980303,151980303,151980303,94045595,94045595,94045595,94045595
+        DD      52888359,52888359,52888359,52888359,29622724,29622724,29622724,29622724
+        DD      94242206,94242206,94242206,94242206,187960116,187960116,187960116,187960116
+        DD      100533758,100533758,100533758,100533758,157419874,157419874,157419874,157419874
+        DD      173476439,173476439,173476439,173476439,171510329,171510329,171510329,171510329
+        DD      97060297,97060297,97060297,97060297,42467976,42467976,42467976,42467976
+        DD      162138538,162138538,162138538,162138538,203820070,203820070,203820070,203820070
+        DD      80413899,80413899,80413899,80413899,59638670,59638670,59638670,59638670
+        DD      372839993,372839993,372839993,372839993,427039092,427039092,427039092,427039092
+        DD      4196923943,4196923943,4196923943,4196923943,2265548553,2265548553,2265548553,2265548553
+        DD      1544313868,1544313868,1544313868,1544313868,2972561709,2972561709,2972561709,2972561709
+        DD      2937696025,2937696025,2937696025,2937696025,2651299335,2651299335,2651299335,2651299335
+        DD      838611452,838611452,838611452,838611452,2550634503,2550634503,2550634503,2550634503
+        DD      3242180927,3242180927,3242180927,3242180927,815345817,815345817,815345817,815345817
+        DD      3696352337,3696352337,3696352337,3696352337,42533513,42533513,42533513,42533513
+        DD      1703044482,1703044482,1703044482,1703044482,2470679363,2470679363,2470679363,2470679363
+        DD      2991895124,2991895124,2991895124,2991895124,1851354713,1851354713,1851354713,1851354713
+        DD      1041120782,1041120782,1041120782,1041120782,583148226,583148226,583148226,583148226
+        DD      1855286933,1855286933,1855286933,1855286933,3700219020,3700219020,3700219020,3700219020
+        DD      1979086326,1979086326,1979086326,1979086326,3098982582,3098982582,3098982582,3098982582
+        DD      3415067533,3415067533,3415067533,3415067533,3376400703,3376400703,3376400703,3376400703
+        DD      1910731235,1910731235,1910731235,1910731235,835989972,835989972,835989972,835989972
+        DD      3191914048,3191914048,3191914048,3191914048,4012437288,4012437288,4012437288,4012437288
+        DD      1583046235,1583046235,1583046235,1583046235,1174029818,1174029818,1174029818,1174029818
+ALIGN   32
+$L$mlkem_zetas_2:
+        DD      1114129,1114129,180947657,180947657,38208071,38208071,173607513,173607513
+        DD      107284069,107284069,47383251,47383251,149948656,149948656,72090700,72090700
+        DD      92341633,92341633,174459494,174459494,215026897,215026897,15270121,15270121
+        DD      49545972,49545972,141297772,141297772,197594055,197594055,199887850,199887850
+        DD      111609511,111609511,108201587,108201587,182782693,182782693,117245693,117245693
+        DD      121046839,121046839,62391224,62391224,95749557,95749557,176097919,176097919
+        DD      61539243,61539243,151259396,151259396,159713669,159713669,156502356,156502356
+        DD      48038621,48038621,153159969,153159969,17563916,17563916,42009217,42009217
+        DD      103810608,103810608,150604026,150604026,133498869,133498869,211029140,211029140
+        DD      24576375,24576375,167053813,167053813,136972330,136972330,107808365,107808365
+        DD      69665831,69665831,20906303,20906303,181734101,181734101,49611509,49611509
+        DD      137562163,137562163,36766257,36766257,161614242,161614242,170002978,170002978
+        DD      183765748,183765748,71566404,71566404,26411411,26411411,67240962,67240962
+        DD      74908791,74908791,140904550,140904550,181865175,181865175,58065782,58065782
+        DD      112854714,112854714,79430844,79430844,122816338,122816338,67437573,67437573
+        DD      138283070,138283070,192351095,192351095,58000245,58000245,141166698,141166698
+        DD      21889358,21889358,3562198098,3562198098,752168149,752168149,3417689013,3417689013
+        DD      2111995362,2111995362,932788121,932788121,2951917554,2951917554,1419203735,1419203735
+        DD      1817865306,1817865306,3434466485,3434466485,4233100367,4233100367,300552682,300552682
+        DD      975321634,975321634,2781586891,2781586891,3889883098,3889883098,3935038091,3935038091
+        DD      2197127925,2197127925,2130083574,2130083574,3598308985,3598308985,2308082066,2308082066
+        DD      2382925320,2382925320,1228228917,1228228917,1884909657,1884909657,3466710689,3466710689
+        DD      1211451445,1211451445,2977739132,2977739132,3144137575,3144137575,3080959907,3080959907
+        DD      945698910,945698910,3015160759,3015160759,345707675,345707675,826945866,826945866
+        DD      2043640271,2043640271,2964828343,2964828343,2628099237,2628099237,4154390430,4154390430
+        DD      483794134,483794134,3288646660,3288646660,2696454328,2696454328,2122350208,2122350208
+        DD      1371427262,1371427262,411506823,411506823,3577664830,3577664830,976632374,976632374
+        DD      2708054377,2708054377,723790628,723790628,3181559202,3181559202,3346712442,3346712442
+        DD      3617642400,3617642400,1408848889,1408848889,519905021,519905021,1323716326,1323716326
+        DD      1474648037,1474648037,2773853525,2773853525,3580220773,3580220773,1143096354,1143096354
+        DD      2221638763,2221638763,1563647283,1563647283,2417791004,2417791004,1327583009,1327583009
+        DD      2722275906,2722275906,3786662323,3786662323,1141785614,1141785614,2779030948,2779030948
+ALIGN   32
+$L$mlkem_invzetas_2:
+        DD      77005975,77005975,160172428,160172428,25821578,25821578,79889603,79889603
+        DD      150735100,150735100,95356335,95356335,138741829,138741829,105317959,105317959
+        DD      160106891,160106891,36307498,36307498,77268123,77268123,143263882,143263882
+        DD      150931711,150931711,191761262,191761262,146606269,146606269,34406925,34406925
+        DD      48169695,48169695,56558431,56558431,181406416,181406416,80610510,80610510
+        DD      168561164,168561164,36438572,36438572,197266370,197266370,148506842,148506842
+        DD      110364308,110364308,81200343,81200343,51118860,51118860,193596298,193596298
+        DD      7143533,7143533,84673804,84673804,67568647,67568647,114362065,114362065
+        DD      176163456,176163456,200608757,200608757,65012704,65012704,170134052,170134052
+        DD      61670317,61670317,58459004,58459004,66913277,66913277,156633430,156633430
+        DD      42074754,42074754,122423116,122423116,155781449,155781449,97125834,97125834
+        DD      100926980,100926980,35389980,35389980,109971086,109971086,106563162,106563162
+        DD      18284823,18284823,20578618,20578618,76874901,76874901,168626701,168626701
+        DD      202902552,202902552,3145776,3145776,43713179,43713179,125831040,125831040
+        DD      146081973,146081973,68224017,68224017,170789422,170789422,110888604,110888604
+        DD      44565160,44565160,179964602,179964602,37225016,37225016,217058544,217058544
+        DD      1515936347,1515936347,3153181681,3153181681,508304972,508304972,1572691389,1572691389
+        DD      2967384286,2967384286,1877176291,1877176291,2731320012,2731320012,2073328532,2073328532
+        DD      3151870941,3151870941,714746522,714746522,1521113770,1521113770,2820319258,2820319258
+        DD      2971250969,2971250969,3775062274,3775062274,2886118406,2886118406,677324895,677324895
+        DD      948254853,948254853,1113408093,1113408093,3571176667,3571176667,1586912918,1586912918
+        DD      3318334921,3318334921,717302465,717302465,3883460472,3883460472,2923540033,2923540033
+        DD      2172617087,2172617087,1598512967,1598512967,1006320635,1006320635,3811173161,3811173161
+        DD      140576865,140576865,1666868058,1666868058,1330138952,1330138952,2251327024,2251327024
+        DD      3468021429,3468021429,3949259620,3949259620,1279806536,1279806536,3349268385,3349268385
+        DD      1214007388,1214007388,1150829720,1150829720,1317228163,1317228163,3083515850,3083515850
+        DD      828256606,828256606,2410057638,2410057638,3066738378,3066738378,1912041975,1912041975
+        DD      1986885229,1986885229,696658310,696658310,2164883721,2164883721,2097839370,2097839370
+        DD      359929204,359929204,405084197,405084197,1513380404,1513380404,3319645661,3319645661
+        DD      3994414613,3994414613,61866928,61866928,860500810,860500810,2477101989,2477101989
+        DD      2875763560,2875763560,1343049741,1343049741,3362179174,3362179174,2182971933,2182971933
+        DD      877278282,877278282,3542799146,3542799146,732769197,732769197,4273077937,4273077937
+ALIGN   32
+$L$mlkem_invzetas_4:
+        DD      158534003,158534003,158534003,158534003,137758774,137758774,137758774,137758774
+        DD      14352603,14352603,14352603,14352603,56034135,56034135,56034135,56034135
+        DD      175704697,175704697,175704697,175704697,121112376,121112376,121112376,121112376
+        DD      46662344,46662344,46662344,46662344,44696234,44696234,44696234,44696234
+        DD      60752799,60752799,60752799,60752799,117638915,117638915,117638915,117638915
+        DD      30212557,30212557,30212557,30212557,123930467,123930467,123930467,123930467
+        DD      188549949,188549949,188549949,188549949,165284314,165284314,165284314,165284314
+        DD      124127078,124127078,124127078,124127078,66192370,66192370,66192370,66192370
+        DD      92669318,92669318,92669318,92669318,131663833,131663833,131663833,131663833
+        DD      216009952,216009952,216009952,216009952,30409168,30409168,30409168,30409168
+        DD      176753289,176753289,176753289,176753289,53478192,53478192,53478192,53478192
+        DD      88606024,88606024,88606024,88606024,175573623,175573623,175573623,175573623
+        DD      83494138,83494138,83494138,83494138,68944924,68944924,68944924,68944924
+        DD      67175425,67175425,67175425,67175425,139724884,139724884,139724884,139724884
+        DD      103089701,103089701,103089701,103089701,4980812,4980812,4980812,4980812
+        DD      196479926,196479926,196479926,196479926,199232480,199232480,199232480,199232480
+        DD      3120937477,3120937477,3120937477,3120937477,2711921060,2711921060,2711921060,2711921060
+        DD      282530007,282530007,282530007,282530007,1103053247,1103053247,1103053247,1103053247
+        DD      3458977323,3458977323,3458977323,3458977323,2384236060,2384236060,2384236060,2384236060
+        DD      918566592,918566592,918566592,918566592,879899762,879899762,879899762,879899762
+        DD      1195984713,1195984713,1195984713,1195984713,2315880969,2315880969,2315880969,2315880969
+        DD      594748275,594748275,594748275,594748275,2439680362,2439680362,2439680362,2439680362
+        DD      3711819069,3711819069,3711819069,3711819069,3253846513,3253846513,3253846513,3253846513
+        DD      2443612582,2443612582,2443612582,2443612582,1303072171,1303072171,1303072171,1303072171
+        DD      1824287932,1824287932,1824287932,1824287932,2591922813,2591922813,2591922813,2591922813
+        DD      4252433782,4252433782,4252433782,4252433782,598614958,598614958,598614958,598614958
+        DD      3479621478,3479621478,3479621478,3479621478,1052786368,1052786368,1052786368,1052786368
+        DD      1744332792,1744332792,1744332792,1744332792,3456355843,3456355843,3456355843,3456355843
+        DD      1643667960,1643667960,1643667960,1643667960,1357271270,1357271270,1357271270,1357271270
+        DD      1322405586,1322405586,1322405586,1322405586,2750653427,2750653427,2750653427,2750653427
+        DD      2029418742,2029418742,2029418742,2029418742,98043352,98043352,98043352,98043352
+        DD      3867928203,3867928203,3867928203,3867928203,3922127302,3922127302,3922127302,3922127302
+ALIGN   32
+$L$mlkem_invzetas_8:
+        DD      164366796,164366796,164366796,164366796,164366796,164366796,164366796,164366796
+        DD      88802635,88802635,88802635,88802635,88802635,88802635,88802635,88802635
+        DD      29491650,29491650,29491650,29491650,29491650,29491650,29491650,29491650
+        DD      61342632,61342632,61342632,61342632,61342632,61342632,61342632,61342632
+        DD      29295039,29295039,29295039,29295039,29295039,29295039,29295039,29295039
+        DD      183110378,183110378,183110378,183110378,183110378,183110378,183110378,183110378
+        DD      80938195,80938195,80938195,80938195,80938195,80938195,80938195,80938195
+        DD      124716911,124716911,124716911,124716911,124716911,124716911,124716911,124716911
+        DD      130811852,130811852,130811852,130811852,130811852,130811852,130811852,130811852
+        DD      71369793,71369793,71369793,71369793,71369793,71369793,71369793,71369793
+        DD      214502601,214502601,214502601,214502601,214502601,214502601,214502601,214502601
+        DD      18546971,18546971,18546971,18546971,18546971,18546971,18546971,18546971
+        DD      121440061,121440061,121440061,121440061,121440061,121440061,121440061,121440061
+        DD      130418630,130418630,130418630,130418630,130418630,130418630,130418630,130418630
+        DD      57803634,57803634,57803634,57803634,57803634,57803634,57803634,57803634
+        DD      198773721,198773721,198773721,198773721,198773721,198773721,198773721,198773721
+        DD      3235758301,3235758301,3235758301,3235758301,3235758301,3235758301,3235758301,3235758301
+        DD      1748199475,1748199475,1748199475,1748199475,1748199475,1748199475,1748199475,1748199475
+        DD      580526746,580526746,580526746,580526746,580526746,580526746,580526746,580526746
+        DD      1207584762,1207584762,1207584762,1207584762,1207584762,1207584762,1207584762,1207584762
+        DD      576660063,576660063,576660063,576660063,576660063,576660063,576660063,576660063
+        DD      3604731611,3604731611,3604731611,3604731611,3604731611,3604731611,3604731611,3604731611
+        DD      1593335544,1593335544,1593335544,1593335544,1593335544,1593335544,1593335544,1593335544
+        DD      2455212631,2455212631,2455212631,2455212631,2455212631,2455212631,2455212631,2455212631
+        DD      2575210878,2575210878,2575210878,2575210878,2575210878,2575210878,2575210878,2575210878
+        DD      1404982206,1404982206,1404982206,1404982206,1404982206,1404982206,1404982206,1404982206
+        DD      4222745521,4222745521,4222745521,4222745521,4222745521,4222745521,4222745521,4222745521
+        DD      365106627,365106627,365106627,365106627,365106627,365106627,365106627,365106627
+        DD      2390658686,2390658686,2390658686,2390658686,2390658686,2390658686,2390658686,2390658686
+        DD      2567411975,2567411975,2567411975,2567411975,2567411975,2567411975,2567411975,2567411975
+        DD      1137918931,1137918931,1137918931,1137918931,1137918931,1137918931,1137918931,1137918931
+        DD      3913083196,3913083196,3913083196,3913083196,3913083196,3913083196,3913083196,3913083196
+ALIGN   32
+$L$mlkem_vec_r:
+        DD      149752045,149752045,149752045,149752045,149752045,149752045,149752045,149752045
+$L$mlkem_vec_r_shoup:
+        DD      2948050871,2948050871,2948050871,2948050871,2948050871,2948050871,2948050871,2948050871
+$L$mlkem_vec_q32:
+        DD      3329,3329,3329,3329,3329,3329,3329,3329
+$L$mlkem_vec_qinv:
+        DD      3327,3327,3327,3327,3327,3327,3327,3327
+$L$mlkem_vec_mask16:
+        DD      65535,65535,65535,65535,65535,65535,65535,65535
+$L$mlkem_swap_pairs:
+DB      2,3,0,1,6,7,4,5,10,11,8,9,14,15,12,13
+DB      2,3,0,1,6,7,4,5,10,11,8,9,14,15,12,13
+$L$mlkem_interleave:
+DB      0,1,8,9,2,3,10,11,4,5,12,13,6,7,14,15
+DB      0,1,8,9,2,3,10,11,4,5,12,13,6,7,14,15
+ALIGN   32
+$L$mlkem_modroots:
+        DD      1114113,217055233,180944897,37224449,38207489,179961857,173604865,44564481
+        DD      21889024,4273012736,3562143744,732758016,752156672,3542745088,3417636864,877264896
+        DD      107282433,110886913,47382529,170786817,149946369,68222977,72089601,146079745
+        DD      2111963136,2182938624,932773888,3362127872,2951872512,1343029248,1419182080,2875719680
+        DD      92340225,125829121,174456833,43712513,215023617,3145729,15269889,202899457
+        DD      1817837568,2477064192,3434414080,860487680,4233035776,61865984,300548096,3994353664
+        DD      49545217,168624129,141295617,76873729,197591041,20578305,199884801,18284545
+        DD      975306752,3319595008,2781544448,1513357312,3889823744,405078016,3934978048,359923712
+        DD      111607809,106561537,108199937,109969409,182779905,35389441,117243905,100925441
+        DD      2197094400,2097807360,2130051072,2164850688,3598254080,696647680,2308046848,1986854912
+        DD      121044993,97124353,62390273,155779073,95748097,122421249,176095233,42074113
+        DD      2382888960,1912012800,1228210176,3066691584,1884880896,2410020864,3466657792,828243968
+        DD      61538305,156631041,151257089,66912257,159711233,58458113,156499969,61669377
+        DD      1211432960,3083468800,2977693696,1317208064,3144089600,1150812160,3080912896,1213988864
+        DD      48037889,170131457,153157633,65011713,17563649,200605697,42008577,176160769
+        DD      945684480,3349217280,3015114752,1279787008,345702400,3949199360,826933248,3467968512
+        DD      103809025,114360321,150601729,67567617,133496833,84672513,211025921,7143425
+        DD      2043609088,2251292672,2964783104,1330118656,2628059136,1666842624,4154327040,140574720
+        DD      24576001,193593345,167051265,51118081,136970241,81199105,107806721,110362625
+        DD      483786752,3811115008,3288596480,1006305280,2696413184,1598488576,2122317824,2172583936
+        DD      69664769,148504577,20905985,197263361,181731329,36438017,49610753,168558593
+        DD      1371406336,2923495424,411500544,3883401216,3577610240,717291520,976617472,3318284288
+        DD      137560065,80609281,36765697,181403649,161611777,56557569,170000385,48168961
+        DD      2708013056,1586888704,723779584,3571122176,3181510656,1113391104,3346661376,948240384
+        DD      183762945,34406401,71565313,146604033,26411009,191758337,67239937,150929409
+        DD      3617587200,677314560,1408827392,2886074368,519897088,3775004672,1323696128,2971205632
+        DD      74907649,143261697,140902401,77266945,181862401,36306945,58064897,160104449
+        DD      1474625536,2820276224,2773811200,1521090560,3580166144,714735616,1143078912,3151822848
+        DD      112852993,105316353,79429633,138739713,122814465,95354881,67436545,150732801
+        DD      2221604864,2073296896,1563623424,2731278336,2417754112,1877147648,1327562752,2967339008
+        DD      138280961,79888385,192348161,25821185,57999361,160169985,141164545,77004801
+        DD      2722234368,1572667392,3786604544,508297216,1141768192,3153133568,2778988544,1515913216
+section .pdata rdata align=4
+ALIGN   4
+        DD      mlkem_avx2_capable wrt ..imagebase
+        DD      $L$mlkem_avx2_capable_end wrt ..imagebase
+        DD      $L$mlkem_avx2_capable_unwind wrt ..imagebase
+        DD      mlkem_ntt_avx2 wrt ..imagebase
+        DD      $L$mlkem_ntt_avx2_end wrt ..imagebase
+        DD      $L$mlkem_ntt_avx2_unwind wrt ..imagebase
+        DD      mlkem_inverse_ntt_avx2 wrt ..imagebase
+        DD      $L$mlkem_inverse_ntt_avx2_end wrt ..imagebase
+        DD      $L$mlkem_inverse_ntt_avx2_unwind wrt ..imagebase
+        DD      mlkem_basemul_acc_avx2 wrt ..imagebase
+        DD      $L$mlkem_basemul_acc_avx2_end wrt ..imagebase
+        DD      $L$mlkem_basemul_acc_avx2_unwind wrt ..imagebase
+        DD      mlkem_basemul_acc_transpose_add_avx2 wrt ..imagebase
+        DD      $L$mlkem_basemul_acc_transpose_add_avx2_end wrt ..imagebase
+        DD      $L$mlkem_basemul_acc_transpose_add_avx2_unwind wrt ..imagebase
+
+section .xdata rdata align=8
+ALIGN   4
+$L$mlkem_avx2_capable_unwind:
+DB      1,0,0,0
+$L$mlkem_ntt_avx2_unwind:
+DB      1,0,0,0
+$L$mlkem_inverse_ntt_avx2_unwind:
+DB      1,0,0,0
+$L$mlkem_basemul_acc_avx2_unwind:
+DB      1,0,0,0
+$L$mlkem_basemul_acc_transpose_add_avx2_unwind:
+DB      1,0,0,0

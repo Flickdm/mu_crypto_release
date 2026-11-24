@@ -119,6 +119,9 @@ extern "C" {
 # ifndef OPENSSL_NO_DGRAM
 #  define OPENSSL_NO_DGRAM
 # endif
+# ifndef OPENSSL_NO_DGRAM_PAIR_PCAP
+#  define OPENSSL_NO_DGRAM_PAIR_PCAP
+# endif
 # ifndef OPENSSL_NO_DSA
 #  define OPENSSL_NO_DSA
 # endif
