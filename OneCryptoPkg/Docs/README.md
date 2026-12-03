@@ -86,6 +86,11 @@ release tag, GitHub run URL when available, EFI filename, architecture,
 target, and toolchain. Untracked files are not included in the dirty check.
 These are informational claims, not signed build attestations.
 
+The OpenSSL package's own `sourceInfo` records its exact submodule commit
+and checked-out branch. A detached checkout, including the normal pinned
+submodule checkout in CI, records `Branch: NOASSERTION`; branches containing
+that commit are not used to guess an originating branch.
+
 Local builds default to development. To mark a local beta explicitly:
 
 ```shell
