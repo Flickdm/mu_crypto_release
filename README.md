@@ -17,7 +17,7 @@ maintained separately.
 
 This branch is based on Microsoft `main` at
 `053c41e8` and pins EntrustCorporation's `reduced-combinations` OpenSSL branch
-at `afb33e38e95aadcf083c66afcb365b54bed48f15` (OpenSSL 4.2.0-dev,
+at `7b138818fb3e62e975e6866f34fdfa7ee9558503` (OpenSSL 4.2.0-dev,
 [OpenSSL PR #32886](https://github.com/openssl/openssl/pull/32886)).
 It is an unmerged, non-production experiment, not an official OpenSSL release.
 
@@ -29,7 +29,14 @@ The UEFI provider registers the four combinations present at that commit:
 - `ML-DSA-87-ECDSA-P384-SHA512`
 
 The PR description's older ML-DSA-65 combinations are not present at this pin.
-RSA combinations are also available in no-EC library instances.
+This upstream revision disables all composite combinations in no-EC library
+instances, including the RSA combinations that the previous pin exposed.
+The composite implementation now uses upstream's RFC10073 filenames. Upstream
+key management advertises the mandatory empty digest, as standalone ML-DSA does,
+so CMS does not supply an incompatible explicit digest; no local OpenSSL repair
+is applied.
+Native CMS signing still requires an explicit content digest (for example,
+`openssl cms -sign -md sha256`); this is separate from the signature digest.
 Fork prerelease binaries and local ext_dep overrides are for testing only.
 Do not deploy them as production crypto or replace production dependency pins.
 

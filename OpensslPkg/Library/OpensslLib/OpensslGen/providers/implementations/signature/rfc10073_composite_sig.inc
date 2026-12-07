@@ -17,26 +17,24 @@
 #include "prov/proverr.h"
 
 /* Machine generated */
-#ifndef ml_dsa_composite_set_ctx_params_list
-static ossl_unused const OSSL_PARAM ml_dsa_composite_set_ctx_params_list[] = {
+#ifndef rfc10073_composite_set_ctx_params_list
+static ossl_unused const OSSL_PARAM rfc10073_composite_set_ctx_params_list[] = {
     OSSL_PARAM_octet_string(OSSL_SIGNATURE_PARAM_CONTEXT_STRING, NULL, 0),
-    OSSL_PARAM_octet_string(OSSL_SIGNATURE_PARAM_TEST_ENTROPY, NULL, 0),
-    OSSL_PARAM_int(OSSL_SIGNATURE_PARAM_ML_DSA_COMPOSITE_PREHASH, NULL),
+    OSSL_PARAM_int(OSSL_SIGNATURE_PARAM_RFC10073_COMPOSITE_PREHASH, NULL),
     OSSL_PARAM_END
 };
 #endif
 
-#ifndef ml_dsa_composite_set_ctx_params_st
-struct ml_dsa_composite_set_ctx_params_st {
+#ifndef rfc10073_composite_set_ctx_params_st
+struct rfc10073_composite_set_ctx_params_st {
     OSSL_PARAM *ctx;
-    OSSL_PARAM *ent;
     OSSL_PARAM *ph;
 };
 #endif
 
-#ifndef ml_dsa_composite_set_ctx_params_decoder
-static ossl_unused int ml_dsa_composite_set_ctx_params_decoder
-    (const OSSL_PARAM *p, struct ml_dsa_composite_set_ctx_params_st *r)
+#ifndef rfc10073_composite_set_ctx_params_decoder
+static ossl_unused int rfc10073_composite_set_ctx_params_decoder
+    (const OSSL_PARAM *p, struct rfc10073_composite_set_ctx_params_st *r)
 {
     const char *s;
 
@@ -57,26 +55,15 @@ static ossl_unused int ml_dsa_composite_set_ctx_params_decoder
                     r->ctx = (OSSL_PARAM *)p;
                 }
                 break;
-            case 'm':
-                if (ossl_likely(strcmp("l-dsa-composite-prehash", s + 1) == 0)) {
-                    /* OSSL_SIGNATURE_PARAM_ML_DSA_COMPOSITE_PREHASH */
+            case 'r':
+                if (ossl_likely(strcmp("fc10073-composite-prehash", s + 1) == 0)) {
+                    /* OSSL_SIGNATURE_PARAM_RFC10073_COMPOSITE_PREHASH */
                     if (ossl_unlikely(r->ph != NULL)) {
                         ERR_raise_data(ERR_LIB_PROV, PROV_R_REPEATED_PARAMETER,
                                        "param %s is repeated", s);
                         return 0;
                     }
                     r->ph = (OSSL_PARAM *)p;
-                }
-                break;
-            case 't':
-                if (ossl_likely(strcmp("est-entropy", s + 1) == 0)) {
-                    /* OSSL_SIGNATURE_PARAM_TEST_ENTROPY */
-                    if (ossl_unlikely(r->ent != NULL)) {
-                        ERR_raise_data(ERR_LIB_PROV, PROV_R_REPEATED_PARAMETER,
-                                       "param %s is repeated", s);
-                        return 0;
-                    }
-                    r->ent = (OSSL_PARAM *)p;
                 }
             }
     return 1;
@@ -85,28 +72,26 @@ static ossl_unused int ml_dsa_composite_set_ctx_params_decoder
 /* End of machine generated */
 
 /* Machine generated */
-#ifndef ml_dsa_composite_verifymsg_set_ctx_params_list
-static ossl_unused const OSSL_PARAM ml_dsa_composite_verifymsg_set_ctx_params_list[] = {
+#ifndef rfc10073_composite_verifymsg_set_ctx_params_list
+static ossl_unused const OSSL_PARAM rfc10073_composite_verifymsg_set_ctx_params_list[] = {
     OSSL_PARAM_octet_string(OSSL_SIGNATURE_PARAM_CONTEXT_STRING, NULL, 0),
-    OSSL_PARAM_octet_string(OSSL_SIGNATURE_PARAM_TEST_ENTROPY, NULL, 0),
-    OSSL_PARAM_int(OSSL_SIGNATURE_PARAM_ML_DSA_COMPOSITE_PREHASH, NULL),
+    OSSL_PARAM_int(OSSL_SIGNATURE_PARAM_RFC10073_COMPOSITE_PREHASH, NULL),
     OSSL_PARAM_octet_string(OSSL_SIGNATURE_PARAM_SIGNATURE, NULL, 0),
     OSSL_PARAM_END
 };
 #endif
 
-#ifndef ml_dsa_composite_verifymsg_set_ctx_params_st
-struct ml_dsa_composite_verifymsg_set_ctx_params_st {
+#ifndef rfc10073_composite_verifymsg_set_ctx_params_st
+struct rfc10073_composite_verifymsg_set_ctx_params_st {
     OSSL_PARAM *ctx;
-    OSSL_PARAM *ent;
     OSSL_PARAM *ph;
     OSSL_PARAM *sig;
 };
 #endif
 
-#ifndef ml_dsa_composite_verifymsg_set_ctx_params_decoder
-static ossl_unused int ml_dsa_composite_verifymsg_set_ctx_params_decoder
-    (const OSSL_PARAM *p, struct ml_dsa_composite_verifymsg_set_ctx_params_st *r)
+#ifndef rfc10073_composite_verifymsg_set_ctx_params_decoder
+static ossl_unused int rfc10073_composite_verifymsg_set_ctx_params_decoder
+    (const OSSL_PARAM *p, struct rfc10073_composite_verifymsg_set_ctx_params_st *r)
 {
     const char *s;
 
@@ -127,9 +112,9 @@ static ossl_unused int ml_dsa_composite_verifymsg_set_ctx_params_decoder
                     r->ctx = (OSSL_PARAM *)p;
                 }
                 break;
-            case 'm':
-                if (ossl_likely(strcmp("l-dsa-composite-prehash", s + 1) == 0)) {
-                    /* OSSL_SIGNATURE_PARAM_ML_DSA_COMPOSITE_PREHASH */
+            case 'r':
+                if (ossl_likely(strcmp("fc10073-composite-prehash", s + 1) == 0)) {
+                    /* OSSL_SIGNATURE_PARAM_RFC10073_COMPOSITE_PREHASH */
                     if (ossl_unlikely(r->ph != NULL)) {
                         ERR_raise_data(ERR_LIB_PROV, PROV_R_REPEATED_PARAMETER,
                                        "param %s is repeated", s);
@@ -148,17 +133,6 @@ static ossl_unused int ml_dsa_composite_verifymsg_set_ctx_params_decoder
                     }
                     r->sig = (OSSL_PARAM *)p;
                 }
-                break;
-            case 't':
-                if (ossl_likely(strcmp("est-entropy", s + 1) == 0)) {
-                    /* OSSL_SIGNATURE_PARAM_TEST_ENTROPY */
-                    if (ossl_unlikely(r->ent != NULL)) {
-                        ERR_raise_data(ERR_LIB_PROV, PROV_R_REPEATED_PARAMETER,
-                                       "param %s is repeated", s);
-                        return 0;
-                    }
-                    r->ent = (OSSL_PARAM *)p;
-                }
             }
     return 1;
 }
@@ -166,22 +140,22 @@ static ossl_unused int ml_dsa_composite_verifymsg_set_ctx_params_decoder
 /* End of machine generated */
 
 /* Machine generated */
-#ifndef ml_dsa_composite_get_ctx_params_list
-static ossl_unused const OSSL_PARAM ml_dsa_composite_get_ctx_params_list[] = {
+#ifndef rfc10073_composite_get_ctx_params_list
+static ossl_unused const OSSL_PARAM rfc10073_composite_get_ctx_params_list[] = {
     OSSL_PARAM_octet_string(OSSL_SIGNATURE_PARAM_ALGORITHM_ID, NULL, 0),
     OSSL_PARAM_END
 };
 #endif
 
-#ifndef ml_dsa_composite_get_ctx_params_st
-struct ml_dsa_composite_get_ctx_params_st {
+#ifndef rfc10073_composite_get_ctx_params_st
+struct rfc10073_composite_get_ctx_params_st {
     OSSL_PARAM *id;
 };
 #endif
 
-#ifndef ml_dsa_composite_get_ctx_params_decoder
-static ossl_unused int ml_dsa_composite_get_ctx_params_decoder
-    (const OSSL_PARAM *p, struct ml_dsa_composite_get_ctx_params_st *r)
+#ifndef rfc10073_composite_get_ctx_params_decoder
+static ossl_unused int rfc10073_composite_get_ctx_params_decoder
+    (const OSSL_PARAM *p, struct rfc10073_composite_get_ctx_params_st *r)
 {
     const char *s;
 

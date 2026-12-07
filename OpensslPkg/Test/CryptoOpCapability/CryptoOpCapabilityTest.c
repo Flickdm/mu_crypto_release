@@ -125,16 +125,32 @@ CompositeAvailable (
   };
   EVP_SIGNATURE  *Signature;
   EVP_PKEY_CTX   *KeyContext;
+  EVP_PKEY       *Key;
+  CHAR8          Digest[80];
+  INT32          DigestResult;
   UINTN          Index;
   BOOLEAN        Available;
 
   for (Index = 0; Index < ARRAY_SIZE (Algorithms); Index++) {
-    Signature  = EVP_SIGNATURE_fetch (NULL, Algorithms[Index], NULL);
-    KeyContext = EVP_PKEY_CTX_new_from_name (NULL, Algorithms[Index], NULL);
-    Available  = (Signature != NULL) && (KeyContext != NULL);
+    Signature    = EVP_SIGNATURE_fetch (NULL, Algorithms[Index], NULL);
+    KeyContext   = EVP_PKEY_CTX_new_from_name (NULL, Algorithms[Index], NULL);
+    Available    = (Signature != NULL) && (KeyContext != NULL);
+    Key          = NULL;
+    DigestResult = 0;
+    if (Available) {
+      Available = (EVP_PKEY_keygen_init (KeyContext) > 0) &&
+                  (EVP_PKEY_generate (KeyContext, &Key) > 0);
+      if (Available) {
+        DigestResult = EVP_PKEY_get_default_digest_name (Key, Digest, sizeof (Digest));
+      }
+    }
+
     EVP_SIGNATURE_free (Signature);
     EVP_PKEY_CTX_free (KeyContext);
+    EVP_PKEY_free (Key);
     UT_ASSERT_TRUE (Available);
+    UT_ASSERT_EQUAL (DigestResult, 2);
+    UT_ASSERT_EQUAL (AsciiStrCmp (Digest, "UNDEF"), 0);
   }
 
   return UNIT_TEST_PASSED;
@@ -176,7 +192,7 @@ main (
   }
 
   if (!EFI_ERROR (Status)) {
-    Status = AddTestCase (Suite, "Expose composite signatures and key management", "Composite", CompositeAvailable, NULL, NULL, NULL);
+    Status = AddTestCase (Suite, "Expose composite signatures and mandatory no-digest metadata", "Composite", CompositeAvailable, NULL, NULL, NULL);
   }
 
   if (!EFI_ERROR (Status)) {

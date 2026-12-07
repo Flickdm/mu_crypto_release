@@ -266,6 +266,9 @@ extern "C" {
 # ifndef OPENSSL_NO_RC5
 #  define OPENSSL_NO_RC5
 # endif
+# ifndef OPENSSL_NO_RFC10073_COMPOSITE
+#  define OPENSSL_NO_RFC10073_COMPOSITE
+# endif
 # ifndef OPENSSL_NO_RFC3779
 #  define OPENSSL_NO_RFC3779
 # endif
