@@ -48,6 +48,21 @@ To consume OneCryptoPkg in a platform:
    [mu_tiano_platforms](https://github.com/microsoft/mu_tiano_platforms) —
    see PR [#1278](https://github.com/microsoft/mu_tiano_platforms/pull/1278).
 
+### RNG provider requirement
+
+Each Loader requires `gEfiRngProtocolGuid` in its dispatch dependency
+expression and locates the protocol at entry, before initializing crypto.
+Platforms must package an RNG provider in every phase using a Loader:
+DXE RNG cannot satisfy an MM Loader's dependency.
+
+The RNG provider must be able to initialize without OneCrypto. If RNG is
+missing, the Loader does not dispatch and no OneCrypto services are published
+in that phase, including hashing. This replaces deferred RNG discovery.
+
+The injected entropy callback remains in use. It requests entropy only when
+needed and propagates `GetRNG()` failures; protocol availability does not
+guarantee that every entropy request succeeds.
+
 ## Further Reading
 
 - [Architecture.md](Architecture.md) — Bin + Loader pattern, X64 vs AARCH64,

@@ -40,24 +40,19 @@ ONE_CRYPTO_DEPENDENCIES  *mOneCryptoDepends = NULL;
 VOID  *OneCryptoProtocol = NULL;
 
 //
-// Lazy RNG state tracking for MM environment
+// RNG protocol cached at MM loader entry.
 //
-STATIC BOOLEAN           mMmRngInitAttempted   = FALSE;
 STATIC EFI_RNG_PROTOCOL  *mMmCachedRngProtocol = NULL;
 
 /**
- * @brief Lazy RNG implementation for MM environment with assertion on failure
- *
- * This function implements lazy initialization of the RNG protocol in MM environment.
- * Unlike the DXE version, this asserts if no RNG protocol is available since
- * MM environment should have controlled protocol access.
+ * @brief Gets entropy from the RNG protocol cached at MM loader entry.
  *
  * @param[out] Rand Pointer to buffer to receive the 64-bit random number
  * @return TRUE if random number generated successfully, FALSE with assertion if protocol unavailable
  */
 BOOLEAN
 EFIAPI
-LazyMmGetRandomNumber64 (
+MmGetRandomNumber64 (
   OUT UINT64  *Rand
   )
 {
@@ -65,43 +60,13 @@ LazyMmGetRandomNumber64 (
   UINT8       *RandBytes;
 
   if (Rand == NULL) {
-    DEBUG ((DEBUG_ERROR, "LazyMmGetRandomNumber64: Null Rand pointer\n"));
+    DEBUG ((DEBUG_ERROR, "MmGetRandomNumber64: Null Rand pointer\n"));
     ASSERT (FALSE);
     return FALSE;
   }
 
-  //
-  // Only attempt to locate the RNG protocol once
-  //
-  if (!mMmRngInitAttempted) {
-    DEBUG ((DEBUG_INFO, "LazyMmGetRandomNumber64: First call, locating EFI_RNG_PROTOCOL in MM\n"));
-
-    Status = gMmst->MmLocateProtocol (
-                      &gEfiRngProtocolGuid,
-                      NULL,
-                      (VOID **)&mMmCachedRngProtocol
-                      );
-
-    if (EFI_ERROR (Status)) {
-      DEBUG ((DEBUG_ERROR, "LazyMmGetRandomNumber64: EFI_RNG_PROTOCOL not available in MM environment, Status=%r\n", Status));
-      DEBUG ((DEBUG_ERROR, "LazyMmGetRandomNumber64: MM environment should provide RNG protocol for secure crypto operations\n"));
-      mMmCachedRngProtocol = NULL;
-      //
-      // Assert because MM should have controlled access to RNG
-      //
-      ASSERT_EFI_ERROR (Status);
-    } else {
-      DEBUG ((DEBUG_INFO, "LazyMmGetRandomNumber64: EFI_RNG_PROTOCOL located at %p\n", mMmCachedRngProtocol));
-    }
-
-    mMmRngInitAttempted = TRUE;
-  }
-
-  //
-  // If we don't have RNG protocol after attempting to locate it, assert
-  //
   if (mMmCachedRngProtocol == NULL) {
-    DEBUG ((DEBUG_ERROR, "LazyMmGetRandomNumber64: No RNG protocol available in MM environment\n"));
+    DEBUG ((DEBUG_ERROR, "MmGetRandomNumber64: RNG protocol not initialized\n"));
     ASSERT (mMmCachedRngProtocol != NULL);
     return FALSE;
   }
@@ -113,11 +78,11 @@ LazyMmGetRandomNumber64 (
   Status    = mMmCachedRngProtocol->GetRNG (mMmCachedRngProtocol, NULL, sizeof (UINT64), RandBytes);
 
   if (EFI_ERROR (Status)) {
-    DEBUG ((DEBUG_ERROR, "LazyMmGetRandomNumber64: GetRNG failed in MM environment, Status=%r\n", Status));
+    DEBUG ((DEBUG_ERROR, "MmGetRandomNumber64: GetRNG failed in MM environment, Status=%r\n", Status));
     return FALSE;
   }
 
-  DEBUG ((DEBUG_VERBOSE, "LazyMmGetRandomNumber64: Successfully generated random number in MM\n"));
+  DEBUG ((DEBUG_VERBOSE, "MmGetRandomNumber64: Successfully generated random number in MM\n"));
   return TRUE;
 }
 
@@ -166,10 +131,7 @@ InstallSharedDependencies (
   OneCryptoDepends->FreePool     = FreePool;
   OneCryptoDepends->DebugPrint   = DebugPrint;
   OneCryptoDepends->GetTime      = NULL;
-  //
-  // Use lazy RNG initialization for MM environment - will assert if protocol unavailable
-  //
-  OneCryptoDepends->GetRandomNumber64 = LazyMmGetRandomNumber64;
+  OneCryptoDepends->GetRandomNumber64 = MmGetRandomNumber64;
   //
   // Use stub for MicroSecondDelay - not needed in MM environment
   //
@@ -200,6 +162,18 @@ MmEntry (
   ONE_CRYPTO_CONSTRUCTOR_PROTOCOL  *ConstructorProtocol;
   EFI_HANDLE                       ProtocolHandle = NULL;
   UINT32                           CryptoSize     = 0;
+
+  Status = MmSystemTable->MmLocateProtocol (
+                            &gEfiRngProtocolGuid,
+                            NULL,
+                            (VOID **)&mMmCachedRngProtocol
+                            );
+  if (EFI_ERROR (Status)) {
+    DEBUG ((DEBUG_ERROR, "OneCryptoLoaderMm: Failed to locate RNG at entry: %r\n", Status));
+    return Status;
+  }
+
+  DEBUG ((DEBUG_INFO, "OneCryptoLoaderMm: RNG protocol cached at entry\n"));
 
   //
   // Locate the private protocol that provides the constructor

@@ -53,7 +53,8 @@ Both StandaloneMm and SupvMm follow the same two-driver pattern:
 
 1. The Bin module is dispatched by the MM environment. Its entry point installs
    `gOneCryptoPrivateProtocolGuid` with a `CryptoEntry` constructor.
-2. The Loader has a `[Depex]` on `gOneCryptoPrivateProtocolGuid`. It locates
+2. The Loader has a `[Depex]` on `gOneCryptoPrivateProtocolGuid` and
+    phase-local `gEfiRngProtocolGuid`. It caches RNG at entry, locates
    the private protocol, calls the constructor with injected dependencies, and
    installs the public `gOneCryptoProtocolGuid`.
 
@@ -106,7 +107,8 @@ FV:
 1. `OneCryptoBinDxe` is dispatched by DXE and installs
     `gOneCryptoPrivateProtocolGuid`.
 2. `OneCryptoLoaderDxeByProtocol` has a `[Depex]` on
-    `gOneCryptoPrivateProtocolGuid`, calls `LocateProtocol()`, invokes the
+    `gOneCryptoPrivateProtocolGuid` and `gEfiRngProtocolGuid`, caches RNG at
+    entry, calls `LocateProtocol()` for the private protocol, invokes the
     constructor, and installs `gOneCryptoProtocolGuid`.
 
 This protocol-based approach avoids PE/COFF export parsing.
