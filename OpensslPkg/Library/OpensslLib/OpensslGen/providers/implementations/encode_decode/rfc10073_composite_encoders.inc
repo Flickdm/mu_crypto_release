@@ -28,15 +28,15 @@ MAKE_ENCODER(mldsa44_rsa2048_pss_sha256, rfc10073_composite, PrivateKeyInfo, pem
 MAKE_ENCODER(mldsa44_rsa2048_pss_sha256, rfc10073_composite, SubjectPublicKeyInfo, der);
 MAKE_ENCODER(mldsa44_rsa2048_pss_sha256, rfc10073_composite, SubjectPublicKeyInfo, pem);
 
-#define mldsa44_ecdsa_p256_sha256_evp_type NID_ML_DSA_44_ECDSA_P256_SHA256
-#define mldsa44_ecdsa_p256_sha256_pem_type LN_ML_DSA_44_ECDSA_P256_SHA256
+#define mldsa65_ecdsa_p384_sha512_evp_type NID_ML_DSA_65_ECDSA_P384_SHA512
+#define mldsa65_ecdsa_p384_sha512_pem_type LN_ML_DSA_65_ECDSA_P384_SHA512
 
-MAKE_ENCODER(mldsa44_ecdsa_p256_sha256, rfc10073_composite, EncryptedPrivateKeyInfo, der);
-MAKE_ENCODER(mldsa44_ecdsa_p256_sha256, rfc10073_composite, EncryptedPrivateKeyInfo, pem);
-MAKE_ENCODER(mldsa44_ecdsa_p256_sha256, rfc10073_composite, PrivateKeyInfo, der);
-MAKE_ENCODER(mldsa44_ecdsa_p256_sha256, rfc10073_composite, PrivateKeyInfo, pem);
-MAKE_ENCODER(mldsa44_ecdsa_p256_sha256, rfc10073_composite, SubjectPublicKeyInfo, der);
-MAKE_ENCODER(mldsa44_ecdsa_p256_sha256, rfc10073_composite, SubjectPublicKeyInfo, pem);
+MAKE_ENCODER(mldsa65_ecdsa_p384_sha512, rfc10073_composite, EncryptedPrivateKeyInfo, der);
+MAKE_ENCODER(mldsa65_ecdsa_p384_sha512, rfc10073_composite, EncryptedPrivateKeyInfo, pem);
+MAKE_ENCODER(mldsa65_ecdsa_p384_sha512, rfc10073_composite, PrivateKeyInfo, der);
+MAKE_ENCODER(mldsa65_ecdsa_p384_sha512, rfc10073_composite, PrivateKeyInfo, pem);
+MAKE_ENCODER(mldsa65_ecdsa_p384_sha512, rfc10073_composite, SubjectPublicKeyInfo, der);
+MAKE_ENCODER(mldsa65_ecdsa_p384_sha512, rfc10073_composite, SubjectPublicKeyInfo, pem);
 
 #define mldsa87_ecdsa_p384_sha512_evp_type NID_ML_DSA_87_ECDSA_P384_SHA512
 #define mldsa87_ecdsa_p384_sha512_pem_type LN_ML_DSA_87_ECDSA_P384_SHA512
@@ -57,6 +57,16 @@ MAKE_ENCODER(mldsa87_rsa4096_pss_sha512, rfc10073_composite, PrivateKeyInfo, der
 MAKE_ENCODER(mldsa87_rsa4096_pss_sha512, rfc10073_composite, PrivateKeyInfo, pem);
 MAKE_ENCODER(mldsa87_rsa4096_pss_sha512, rfc10073_composite, SubjectPublicKeyInfo, der);
 MAKE_ENCODER(mldsa87_rsa4096_pss_sha512, rfc10073_composite, SubjectPublicKeyInfo, pem);
+
+#define mldsa87_ecdsa_p521_sha512_evp_type NID_ML_DSA_87_ECDSA_P521_SHA512
+#define mldsa87_ecdsa_p521_sha512_pem_type LN_ML_DSA_87_ECDSA_P521_SHA512
+
+MAKE_ENCODER(mldsa87_ecdsa_p521_sha512, rfc10073_composite, EncryptedPrivateKeyInfo, der);
+MAKE_ENCODER(mldsa87_ecdsa_p521_sha512, rfc10073_composite, EncryptedPrivateKeyInfo, pem);
+MAKE_ENCODER(mldsa87_ecdsa_p521_sha512, rfc10073_composite, PrivateKeyInfo, der);
+MAKE_ENCODER(mldsa87_ecdsa_p521_sha512, rfc10073_composite, PrivateKeyInfo, pem);
+MAKE_ENCODER(mldsa87_ecdsa_p521_sha512, rfc10073_composite, SubjectPublicKeyInfo, der);
+MAKE_ENCODER(mldsa87_ecdsa_p521_sha512, rfc10073_composite, SubjectPublicKeyInfo, pem);
 
 
 /* clang-format on */

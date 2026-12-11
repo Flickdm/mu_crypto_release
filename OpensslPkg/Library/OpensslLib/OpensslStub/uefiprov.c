@@ -219,16 +219,18 @@ static const OSSL_ALGORITHM deflt_signature[] = {
     { PROV_NAMES_ML_DSA_44, "provider=default", ossl_ml_dsa_44_signature_functions },
     { PROV_NAMES_ML_DSA_65, "provider=default", ossl_ml_dsa_65_signature_functions },
     { PROV_NAMES_ML_DSA_87, "provider=default", ossl_ml_dsa_87_signature_functions },
-#ifndef OPENSSL_NO_ML_DSA_COMPOSITE
+#ifndef OPENSSL_NO_RFC10073_COMPOSITE
     { PROV_NAMES_MLDSA44_RSA2048_PSS_SHA256, "provider=default",
       ossl_mldsa44_rsa2048_pss_sha256_signature_functions },
     { PROV_NAMES_MLDSA87_RSA4096_PSS_SHA512, "provider=default",
       ossl_mldsa87_rsa4096_pss_sha512_signature_functions },
 #ifndef OPENSSL_NO_EC
-    { PROV_NAMES_MLDSA44_ECDSA_P256_SHA256, "provider=default",
-      ossl_mldsa44_ecdsa_p256_sha256_signature_functions },
+    { PROV_NAMES_MLDSA65_ECDSA_P384_SHA512, "provider=default",
+      ossl_mldsa65_ecdsa_p384_sha512_signature_functions },
     { PROV_NAMES_MLDSA87_ECDSA_P384_SHA512, "provider=default",
       ossl_mldsa87_ecdsa_p384_sha512_signature_functions },
+    { PROV_NAMES_MLDSA87_ECDSA_P521_SHA512, "provider=default",
+      ossl_mldsa87_ecdsa_p521_sha512_signature_functions },
 #endif
 #endif
 #endif
@@ -313,7 +315,7 @@ static const OSSL_ALGORITHM deflt_keymgmt[] = {
       PROV_DESCS_ML_DSA_65 },
     { PROV_NAMES_ML_DSA_87, "provider=default", ossl_ml_dsa_87_keymgmt_functions,
       PROV_DESCS_ML_DSA_87 },
-#ifndef OPENSSL_NO_ML_DSA_COMPOSITE
+#ifndef OPENSSL_NO_RFC10073_COMPOSITE
     { PROV_NAMES_MLDSA44_RSA2048_PSS_SHA256, "provider=default",
       ossl_mldsa44_rsa2048_pss_sha256_keymgmt_functions,
       PROV_DESCS_MLDSA44_RSA2048_PSS_SHA256 },
@@ -321,12 +323,15 @@ static const OSSL_ALGORITHM deflt_keymgmt[] = {
       ossl_mldsa87_rsa4096_pss_sha512_keymgmt_functions,
       PROV_DESCS_MLDSA87_RSA4096_PSS_SHA512 },
 #ifndef OPENSSL_NO_EC
-    { PROV_NAMES_MLDSA44_ECDSA_P256_SHA256, "provider=default",
-      ossl_mldsa44_ecdsa_p256_sha256_keymgmt_functions,
-      PROV_DESCS_MLDSA44_ECDSA_P256_SHA256 },
+    { PROV_NAMES_MLDSA65_ECDSA_P384_SHA512, "provider=default",
+      ossl_mldsa65_ecdsa_p384_sha512_keymgmt_functions,
+      PROV_DESCS_MLDSA65_ECDSA_P384_SHA512 },
     { PROV_NAMES_MLDSA87_ECDSA_P384_SHA512, "provider=default",
       ossl_mldsa87_ecdsa_p384_sha512_keymgmt_functions,
       PROV_DESCS_MLDSA87_ECDSA_P384_SHA512 },
+    { PROV_NAMES_MLDSA87_ECDSA_P521_SHA512, "provider=default",
+      ossl_mldsa87_ecdsa_p521_sha512_keymgmt_functions,
+      PROV_DESCS_MLDSA87_ECDSA_P521_SHA512 },
 #endif
 #endif
 #endif

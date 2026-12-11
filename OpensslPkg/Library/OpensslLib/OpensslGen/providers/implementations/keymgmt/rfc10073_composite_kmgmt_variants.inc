@@ -69,34 +69,34 @@ const OSSL_DISPATCH ossl_mldsa44_rsa2048_pss_sha256_keymgmt_functions[] = {
     OSSL_DISPATCH_END
 };
 
-static const RFC10073_COMPOSITE_VARIANT *rfc10073_composite_mldsa44_ecdsa_p256_sha256_variant(void)
+static const RFC10073_COMPOSITE_VARIANT *rfc10073_composite_mldsa65_ecdsa_p384_sha512_variant(void)
 {
-    return ossl_rfc10073_composite_variant_by_name("ML-DSA-44-ECDSA-P256-SHA256");
+    return ossl_rfc10073_composite_variant_by_name("ML-DSA-65-ECDSA-P384-SHA512");
 }
 
-static void *rfc10073_composite_mldsa44_ecdsa_p256_sha256_new_key(void *provctx)
+static void *rfc10073_composite_mldsa65_ecdsa_p384_sha512_new_key(void *provctx)
 {
     return ossl_prov_rfc10073_composite_new(provctx, NULL,
-        rfc10073_composite_mldsa44_ecdsa_p256_sha256_variant());
+        rfc10073_composite_mldsa65_ecdsa_p384_sha512_variant());
 }
 
-static void *rfc10073_composite_mldsa44_ecdsa_p256_sha256_new_key_ex(void *provctx,
+static void *rfc10073_composite_mldsa65_ecdsa_p384_sha512_new_key_ex(void *provctx,
     const OSSL_PARAM params[])
 {
     return rfc10073_composite_new_key_ex_for(provctx, params,
-        rfc10073_composite_mldsa44_ecdsa_p256_sha256_variant());
+        rfc10073_composite_mldsa65_ecdsa_p384_sha512_variant());
 }
 
-static void *rfc10073_composite_mldsa44_ecdsa_p256_sha256_gen_init(void *provctx, int selection,
+static void *rfc10073_composite_mldsa65_ecdsa_p384_sha512_gen_init(void *provctx, int selection,
     const OSSL_PARAM params[])
 {
     return rfc10073_composite_gen_init_for(provctx, selection, params,
-        rfc10073_composite_mldsa44_ecdsa_p256_sha256_variant());
+        rfc10073_composite_mldsa65_ecdsa_p384_sha512_variant());
 }
 
-const OSSL_DISPATCH ossl_mldsa44_ecdsa_p256_sha256_keymgmt_functions[] = {
-    { OSSL_FUNC_KEYMGMT_NEW, (void (*)(void))rfc10073_composite_mldsa44_ecdsa_p256_sha256_new_key },
-    { OSSL_FUNC_KEYMGMT_NEW_EX, (void (*)(void))rfc10073_composite_mldsa44_ecdsa_p256_sha256_new_key_ex },
+const OSSL_DISPATCH ossl_mldsa65_ecdsa_p384_sha512_keymgmt_functions[] = {
+    { OSSL_FUNC_KEYMGMT_NEW, (void (*)(void))rfc10073_composite_mldsa65_ecdsa_p384_sha512_new_key },
+    { OSSL_FUNC_KEYMGMT_NEW_EX, (void (*)(void))rfc10073_composite_mldsa65_ecdsa_p384_sha512_new_key_ex },
     { OSSL_FUNC_KEYMGMT_FREE, (void (*)(void))rfc10073_composite_free_key },
     { OSSL_FUNC_KEYMGMT_HAS, (void (*)(void))rfc10073_composite_has },
     { OSSL_FUNC_KEYMGMT_MATCH, (void (*)(void))rfc10073_composite_match },
@@ -108,7 +108,7 @@ const OSSL_DISPATCH ossl_mldsa44_ecdsa_p256_sha256_keymgmt_functions[] = {
     { OSSL_FUNC_KEYMGMT_GET_PARAMS, (void (*)(void))rfc10073_composite_get_params },
     { OSSL_FUNC_KEYMGMT_GETTABLE_PARAMS, (void (*)(void))rfc10073_composite_gettable_params },
     { OSSL_FUNC_KEYMGMT_VALIDATE, (void (*)(void))rfc10073_composite_validate },
-    { OSSL_FUNC_KEYMGMT_GEN_INIT, (void (*)(void))rfc10073_composite_mldsa44_ecdsa_p256_sha256_gen_init },
+    { OSSL_FUNC_KEYMGMT_GEN_INIT, (void (*)(void))rfc10073_composite_mldsa65_ecdsa_p384_sha512_gen_init },
     { OSSL_FUNC_KEYMGMT_GEN, (void (*)(void))rfc10073_composite_gen },
     { OSSL_FUNC_KEYMGMT_GEN_CLEANUP, (void (*)(void))rfc10073_composite_gen_cleanup },
     { OSSL_FUNC_KEYMGMT_GEN_SET_PARAMS, (void (*)(void))rfc10073_composite_gen_set_params },
@@ -205,6 +205,54 @@ const OSSL_DISPATCH ossl_mldsa87_rsa4096_pss_sha512_keymgmt_functions[] = {
     { OSSL_FUNC_KEYMGMT_GETTABLE_PARAMS, (void (*)(void))rfc10073_composite_gettable_params },
     { OSSL_FUNC_KEYMGMT_VALIDATE, (void (*)(void))rfc10073_composite_validate },
     { OSSL_FUNC_KEYMGMT_GEN_INIT, (void (*)(void))rfc10073_composite_mldsa87_rsa4096_pss_sha512_gen_init },
+    { OSSL_FUNC_KEYMGMT_GEN, (void (*)(void))rfc10073_composite_gen },
+    { OSSL_FUNC_KEYMGMT_GEN_CLEANUP, (void (*)(void))rfc10073_composite_gen_cleanup },
+    { OSSL_FUNC_KEYMGMT_GEN_SET_PARAMS, (void (*)(void))rfc10073_composite_gen_set_params },
+    { OSSL_FUNC_KEYMGMT_GEN_SETTABLE_PARAMS, (void (*)(void))rfc10073_composite_gen_settable_params },
+    { OSSL_FUNC_KEYMGMT_DUP, (void (*)(void))rfc10073_composite_dup_key },
+    OSSL_DISPATCH_END
+};
+
+static const RFC10073_COMPOSITE_VARIANT *rfc10073_composite_mldsa87_ecdsa_p521_sha512_variant(void)
+{
+    return ossl_rfc10073_composite_variant_by_name("ML-DSA-87-ECDSA-P521-SHA512");
+}
+
+static void *rfc10073_composite_mldsa87_ecdsa_p521_sha512_new_key(void *provctx)
+{
+    return ossl_prov_rfc10073_composite_new(provctx, NULL,
+        rfc10073_composite_mldsa87_ecdsa_p521_sha512_variant());
+}
+
+static void *rfc10073_composite_mldsa87_ecdsa_p521_sha512_new_key_ex(void *provctx,
+    const OSSL_PARAM params[])
+{
+    return rfc10073_composite_new_key_ex_for(provctx, params,
+        rfc10073_composite_mldsa87_ecdsa_p521_sha512_variant());
+}
+
+static void *rfc10073_composite_mldsa87_ecdsa_p521_sha512_gen_init(void *provctx, int selection,
+    const OSSL_PARAM params[])
+{
+    return rfc10073_composite_gen_init_for(provctx, selection, params,
+        rfc10073_composite_mldsa87_ecdsa_p521_sha512_variant());
+}
+
+const OSSL_DISPATCH ossl_mldsa87_ecdsa_p521_sha512_keymgmt_functions[] = {
+    { OSSL_FUNC_KEYMGMT_NEW, (void (*)(void))rfc10073_composite_mldsa87_ecdsa_p521_sha512_new_key },
+    { OSSL_FUNC_KEYMGMT_NEW_EX, (void (*)(void))rfc10073_composite_mldsa87_ecdsa_p521_sha512_new_key_ex },
+    { OSSL_FUNC_KEYMGMT_FREE, (void (*)(void))rfc10073_composite_free_key },
+    { OSSL_FUNC_KEYMGMT_HAS, (void (*)(void))rfc10073_composite_has },
+    { OSSL_FUNC_KEYMGMT_MATCH, (void (*)(void))rfc10073_composite_match },
+    { OSSL_FUNC_KEYMGMT_IMPORT, (void (*)(void))rfc10073_composite_import },
+    { OSSL_FUNC_KEYMGMT_IMPORT_TYPES, (void (*)(void))rfc10073_composite_import_types },
+    { OSSL_FUNC_KEYMGMT_EXPORT, (void (*)(void))rfc10073_composite_export },
+    { OSSL_FUNC_KEYMGMT_EXPORT_TYPES, (void (*)(void))rfc10073_composite_export_types },
+    { OSSL_FUNC_KEYMGMT_LOAD, (void (*)(void))rfc10073_composite_load },
+    { OSSL_FUNC_KEYMGMT_GET_PARAMS, (void (*)(void))rfc10073_composite_get_params },
+    { OSSL_FUNC_KEYMGMT_GETTABLE_PARAMS, (void (*)(void))rfc10073_composite_gettable_params },
+    { OSSL_FUNC_KEYMGMT_VALIDATE, (void (*)(void))rfc10073_composite_validate },
+    { OSSL_FUNC_KEYMGMT_GEN_INIT, (void (*)(void))rfc10073_composite_mldsa87_ecdsa_p521_sha512_gen_init },
     { OSSL_FUNC_KEYMGMT_GEN, (void (*)(void))rfc10073_composite_gen },
     { OSSL_FUNC_KEYMGMT_GEN_CLEANUP, (void (*)(void))rfc10073_composite_gen_cleanup },
     { OSSL_FUNC_KEYMGMT_GEN_SET_PARAMS, (void (*)(void))rfc10073_composite_gen_set_params },

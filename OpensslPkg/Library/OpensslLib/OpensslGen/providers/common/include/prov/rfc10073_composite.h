@@ -28,11 +28,11 @@
 extern const unsigned char ossl_der_oid_id_mldsa44_rsa2048_pss_sha256[DER_OID_SZ_id_mldsa44_rsa2048_pss_sha256];
 
 /*
- * id-mldsa44-ecdsa-p256-sha256 OBJECT IDENTIFIER ::= { pkixAlgs 40 }
+ * id-mldsa65-ecdsa-p384-sha512 OBJECT IDENTIFIER ::= { pkixAlgs 46 }
  */
-#define DER_OID_V_id_mldsa44_ecdsa_p256_sha256 DER_P_OBJECT, 8, 0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x06, 0x28
-#define DER_OID_SZ_id_mldsa44_ecdsa_p256_sha256 10
-extern const unsigned char ossl_der_oid_id_mldsa44_ecdsa_p256_sha256[DER_OID_SZ_id_mldsa44_ecdsa_p256_sha256];
+#define DER_OID_V_id_mldsa65_ecdsa_p384_sha512 DER_P_OBJECT, 8, 0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x06, 0x2E
+#define DER_OID_SZ_id_mldsa65_ecdsa_p384_sha512 10
+extern const unsigned char ossl_der_oid_id_mldsa65_ecdsa_p384_sha512[DER_OID_SZ_id_mldsa65_ecdsa_p384_sha512];
 
 /*
  * id-mldsa87-ecdsa-p384-sha512 OBJECT IDENTIFIER ::= { pkixAlgs 49 }
@@ -47,6 +47,13 @@ extern const unsigned char ossl_der_oid_id_mldsa87_ecdsa_p384_sha512[DER_OID_SZ_
 #define DER_OID_V_id_mldsa87_rsa4096_pss_sha512 DER_P_OBJECT, 8, 0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x06, 0x35
 #define DER_OID_SZ_id_mldsa87_rsa4096_pss_sha512 10
 extern const unsigned char ossl_der_oid_id_mldsa87_rsa4096_pss_sha512[DER_OID_SZ_id_mldsa87_rsa4096_pss_sha512];
+
+/*
+ * id-mldsa87-ecdsa-p521-sha512 OBJECT IDENTIFIER ::= { pkixAlgs 54 }
+ */
+#define DER_OID_V_id_mldsa87_ecdsa_p521_sha512 DER_P_OBJECT, 8, 0x2B, 0x06, 0x01, 0x05, 0x05, 0x07, 0x06, 0x36
+#define DER_OID_SZ_id_mldsa87_ecdsa_p521_sha512 10
+extern const unsigned char ossl_der_oid_id_mldsa87_ecdsa_p521_sha512[DER_OID_SZ_id_mldsa87_ecdsa_p521_sha512];
 
 /* clang-format on */
 

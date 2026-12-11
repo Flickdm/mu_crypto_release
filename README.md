@@ -17,18 +17,21 @@ maintained separately.
 
 This branch is based on Microsoft `main` at
 `053c41e8` and pins EntrustCorporation's `reduced-combinations` OpenSSL branch
-at `7b138818fb3e62e975e6866f34fdfa7ee9558503` (OpenSSL 4.2.0-dev,
+at `152ee9d09fad3df803888a818c227b9e67ba81fc` (OpenSSL 4.2.0-dev,
 [OpenSSL PR #32886](https://github.com/openssl/openssl/pull/32886)).
 It is an unmerged, non-production experiment, not an official OpenSSL release.
 
-The UEFI provider registers the four combinations present at that commit:
+The UEFI provider registers the five combinations present at that commit:
 
 - `ML-DSA-44-RSA2048-PSS-SHA256`
-- `ML-DSA-44-ECDSA-P256-SHA256`
+- `ML-DSA-65-ECDSA-P384-SHA512`
 - `ML-DSA-87-RSA4096-PSS-SHA512`
 - `ML-DSA-87-ECDSA-P384-SHA512`
+- `ML-DSA-87-ECDSA-P521-SHA512`
 
-The PR description's older ML-DSA-65 combinations are not present at this pin.
+This pin removes the former `ML-DSA-44-ECDSA-P256-SHA256` combination.
+Existing signatures and certificates using its `1.3.6.1.5.5.7.6.40` OID,
+including the historical Authenticode fixture, are no longer supported.
 This upstream revision disables all composite combinations in no-EC library
 instances, including the RSA combinations that the previous pin exposed.
 The composite implementation now uses upstream's RFC10073 filenames. Upstream

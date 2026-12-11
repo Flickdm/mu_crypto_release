@@ -23,10 +23,10 @@ const unsigned char ossl_der_oid_id_mldsa44_rsa2048_pss_sha256[DER_OID_SZ_id_mld
 };
 
 /*
- * id-mldsa44-ecdsa-p256-sha256 OBJECT IDENTIFIER ::= { pkixAlgs 40 }
+ * id-mldsa65-ecdsa-p384-sha512 OBJECT IDENTIFIER ::= { pkixAlgs 46 }
  */
-const unsigned char ossl_der_oid_id_mldsa44_ecdsa_p256_sha256[DER_OID_SZ_id_mldsa44_ecdsa_p256_sha256] = {
-    DER_OID_V_id_mldsa44_ecdsa_p256_sha256
+const unsigned char ossl_der_oid_id_mldsa65_ecdsa_p384_sha512[DER_OID_SZ_id_mldsa65_ecdsa_p384_sha512] = {
+    DER_OID_V_id_mldsa65_ecdsa_p384_sha512
 };
 
 /*
@@ -41,6 +41,13 @@ const unsigned char ossl_der_oid_id_mldsa87_ecdsa_p384_sha512[DER_OID_SZ_id_mlds
  */
 const unsigned char ossl_der_oid_id_mldsa87_rsa4096_pss_sha512[DER_OID_SZ_id_mldsa87_rsa4096_pss_sha512] = {
     DER_OID_V_id_mldsa87_rsa4096_pss_sha512
+};
+
+/*
+ * id-mldsa87-ecdsa-p521-sha512 OBJECT IDENTIFIER ::= { pkixAlgs 54 }
+ */
+const unsigned char ossl_der_oid_id_mldsa87_ecdsa_p521_sha512[DER_OID_SZ_id_mldsa87_ecdsa_p521_sha512] = {
+    DER_OID_V_id_mldsa87_ecdsa_p521_sha512
 };
 
 /* clang-format on */

@@ -20,7 +20,7 @@
 #include <crypto/asn1.h>
 
 /* Serialized OID's */
-static const unsigned char so[9638] = {
+static const unsigned char so[9646] = {
     0x2A,0x86,0x48,0x86,0xF7,0x0D,                 /* [    0] OBJ_rsadsi */
     0x2A,0x86,0x48,0x86,0xF7,0x0D,0x01,            /* [    6] OBJ_pkcs */
     0x2A,0x86,0x48,0x86,0xF7,0x0D,0x02,0x02,       /* [   13] OBJ_md2 */
@@ -1368,12 +1368,13 @@ static const unsigned char so[9638] = {
     0x2B,0x06,0x01,0x05,0x05,0x07,0x06,0x24,       /* [ 9589] OBJ_id_alg_unsigned */
     0x60,0x86,0x48,0x01,0x65,0x03,0x04,0x01,       /* [ 9597] OBJ_id_aes */
     0x2B,0x06,0x01,0x05,0x05,0x07,0x06,0x25,       /* [ 9605] OBJ_ML_DSA_44_RSA2048_PSS_SHA256 */
-    0x2B,0x06,0x01,0x05,0x05,0x07,0x06,0x28,       /* [ 9613] OBJ_ML_DSA_44_ECDSA_P256_SHA256 */
+    0x2B,0x06,0x01,0x05,0x05,0x07,0x06,0x2E,       /* [ 9613] OBJ_ML_DSA_65_ECDSA_P384_SHA512 */
     0x2B,0x06,0x01,0x05,0x05,0x07,0x06,0x31,       /* [ 9621] OBJ_ML_DSA_87_ECDSA_P384_SHA512 */
     0x2B,0x06,0x01,0x05,0x05,0x07,0x06,0x35,       /* [ 9629] OBJ_ML_DSA_87_RSA4096_PSS_SHA512 */
+    0x2B,0x06,0x01,0x05,0x05,0x07,0x06,0x36,       /* [ 9637] OBJ_ML_DSA_87_ECDSA_P521_SHA512 */
 };
 
-#define NUM_NID 1509
+#define NUM_NID 1510
 static const ASN1_OBJECT nid_objs[NUM_NID] = {
     {"UNDEF", "undefined", NID_undef},
     {"rsadsi", "RSA Data Security, Inc.", NID_rsadsi, 6, &so[0]},
@@ -2881,12 +2882,13 @@ static const ASN1_OBJECT nid_objs[NUM_NID] = {
     {"id-alg-unsigned", "id-alg-unsigned", NID_id_alg_unsigned, 8, &so[9589]},
     {"id-aes", "id-aes", NID_id_aes, 8, &so[9597]},
     {"id-mldsa44-rsa2048-pss-sha256", "ML-DSA-44-RSA2048-PSS-SHA256", NID_ML_DSA_44_RSA2048_PSS_SHA256, 8, &so[9605]},
-    {"id-mldsa44-ecdsa-p256-sha256", "ML-DSA-44-ECDSA-P256-SHA256", NID_ML_DSA_44_ECDSA_P256_SHA256, 8, &so[9613]},
+    {"id-mldsa65-ecdsa-p384-sha512", "ML-DSA-65-ECDSA-P384-SHA512", NID_ML_DSA_65_ECDSA_P384_SHA512, 8, &so[9613]},
     {"id-mldsa87-ecdsa-p384-sha512", "ML-DSA-87-ECDSA-P384-SHA512", NID_ML_DSA_87_ECDSA_P384_SHA512, 8, &so[9621]},
     {"id-mldsa87-rsa4096-pss-sha512", "ML-DSA-87-RSA4096-PSS-SHA512", NID_ML_DSA_87_RSA4096_PSS_SHA512, 8, &so[9629]},
+    {"id-mldsa87-ecdsa-p521-sha512", "ML-DSA-87-ECDSA-P521-SHA512", NID_ML_DSA_87_ECDSA_P521_SHA512, 8, &so[9637]},
 };
 
-#define NUM_SN 1500
+#define NUM_SN 1501
 static const unsigned int sn_objs[NUM_SN] = {
      364,    /* "AD_DVCS" */
      419,    /* "AES-128-CBC" */
@@ -3631,9 +3633,10 @@ static const unsigned int sn_objs[NUM_SN] = {
     1457,    /* "id-ml-dsa-44" */
     1458,    /* "id-ml-dsa-65" */
     1459,    /* "id-ml-dsa-87" */
-    1506,    /* "id-mldsa44-ecdsa-p256-sha256" */
     1505,    /* "id-mldsa44-rsa2048-pss-sha256" */
+    1506,    /* "id-mldsa65-ecdsa-p384-sha512" */
     1507,    /* "id-mldsa87-ecdsa-p384-sha512" */
+    1509,    /* "id-mldsa87-ecdsa-p521-sha512" */
     1508,    /* "id-mldsa87-rsa4096-pss-sha512" */
      280,    /* "id-mod-attribute-cert" */
      274,    /* "id-mod-cmc" */
@@ -4390,7 +4393,7 @@ static const unsigned int sn_objs[NUM_SN] = {
     1289,    /* "zstd" */
 };
 
-#define NUM_LN 1500
+#define NUM_LN 1501
 static const unsigned int ln_objs[NUM_LN] = {
      363,    /* "AD Time Stamping" */
      405,    /* "ANSI X9.62" */
@@ -4551,11 +4554,12 @@ static const unsigned int ln_objs[NUM_LN] = {
      142,    /* "Invalidity Date" */
      504,    /* "MIME MHS" */
     1457,    /* "ML-DSA-44" */
-    1506,    /* "ML-DSA-44-ECDSA-P256-SHA256" */
     1505,    /* "ML-DSA-44-RSA2048-PSS-SHA256" */
     1458,    /* "ML-DSA-65" */
+    1506,    /* "ML-DSA-65-ECDSA-P384-SHA512" */
     1459,    /* "ML-DSA-87" */
     1507,    /* "ML-DSA-87-ECDSA-P384-SHA512" */
+    1509,    /* "ML-DSA-87-ECDSA-P521-SHA512" */
     1508,    /* "ML-DSA-87-RSA4096-PSS-SHA512" */
     1456,    /* "ML-KEM-1024" */
     1454,    /* "ML-KEM-512" */
@@ -5894,7 +5898,7 @@ static const unsigned int ln_objs[NUM_LN] = {
      125,    /* "zlib compression" */
 };
 
-#define NUM_OBJ 1357
+#define NUM_OBJ 1358
 static const unsigned int obj_objs[NUM_OBJ] = {
        0,    /* OBJ_undef                        0 */
      181,    /* OBJ_iso                          1 */
@@ -6725,9 +6729,10 @@ static const unsigned int obj_objs[NUM_OBJ] = {
      326,    /* OBJ_id_alg_dh_pop                1 3 6 1 5 5 7 6 4 */
     1503,    /* OBJ_id_alg_unsigned              1 3 6 1 5 5 7 6 36 */
     1505,    /* OBJ_ML_DSA_44_RSA2048_PSS_SHA256 1 3 6 1 5 5 7 6 37 */
-    1506,    /* OBJ_ML_DSA_44_ECDSA_P256_SHA256  1 3 6 1 5 5 7 6 40 */
+    1506,    /* OBJ_ML_DSA_65_ECDSA_P384_SHA512  1 3 6 1 5 5 7 6 46 */
     1507,    /* OBJ_ML_DSA_87_ECDSA_P384_SHA512  1 3 6 1 5 5 7 6 49 */
     1508,    /* OBJ_ML_DSA_87_RSA4096_PSS_SHA512 1 3 6 1 5 5 7 6 53 */
+    1509,    /* OBJ_ML_DSA_87_ECDSA_P521_SHA512  1 3 6 1 5 5 7 6 54 */
      327,    /* OBJ_id_cmc_statusInfo            1 3 6 1 5 5 7 7 1 */
      328,    /* OBJ_id_cmc_identification        1 3 6 1 5 5 7 7 2 */
      329,    /* OBJ_id_cmc_identityProof         1 3 6 1 5 5 7 7 3 */

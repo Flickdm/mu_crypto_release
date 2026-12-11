@@ -19,8 +19,9 @@
 
 /* clang-format off */
 MAKE_TEXT_ENCODER(mldsa44_rsa2048_pss_sha256, rfc10073_composite);
-MAKE_TEXT_ENCODER(mldsa44_ecdsa_p256_sha256, rfc10073_composite);
+MAKE_TEXT_ENCODER(mldsa65_ecdsa_p384_sha512, rfc10073_composite);
 MAKE_TEXT_ENCODER(mldsa87_ecdsa_p384_sha512, rfc10073_composite);
 MAKE_TEXT_ENCODER(mldsa87_rsa4096_pss_sha512, rfc10073_composite);
+MAKE_TEXT_ENCODER(mldsa87_ecdsa_p521_sha512, rfc10073_composite);
 
 /* clang-format on */
