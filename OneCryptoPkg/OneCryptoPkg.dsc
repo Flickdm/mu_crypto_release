@@ -362,24 +362,8 @@
       ExtractGuidedSectionLib      | StandaloneMmPkg/Library/StandaloneMmExtractGuidedSectionLib/StandaloneMmExtractGuidedSectionLib.inf
   }
 
-  #############################################################################
-  ## AARCH64 OneCryptoBin START
-  ##
-  ## AARCH64 requires 4 binaries instead of the normal 3 for X64:
-  ##   1. OneCryptoBinDxe            - DXE binary that installs private protocol
-  ##   2. OneCryptoLoaderDxeProtocol - DXE loader (consumes private protocol)
-  ##   3. OneCryptoBinStandaloneMm   - MM binary for secure world
-  ##   4. OneCryptoLoaderStandaloneMm - MM loader
-  ##
-  ## This is because the DXE loader cannot locate the StMM binary due to
-  ## secure world layout differences on AARCH64.
-  #############################################################################
-
-  ## OneCryptoBinDxe for AARCH64
-  #
-  # This binary provides the crypto for DXE phase on AARCH64 platforms.
-  # It installs gOneCryptoPrivateProtocolGuid for the protocol-based loader.
-  ##
+[Components.X64, Components.AARCH64]
+  # Native DXE binary and its matching protocol-based loader.
   OneCryptoPkg/OneCryptoBin/OneCryptoBinDxe.inf {
     <LibraryClasses>
       BaseLib                        | MdePkg/Library/BaseLib/BaseLib.inf
@@ -413,11 +397,6 @@
       NULL                           | MdePkg/Library/CompilerIntrinsicsLib/CompilerIntrinsicsLib.inf
   }
 
-  ## OneCryptoLoaderDxeByProtocol for AARCH64
-  #
-  # This loader consumes gOneCryptoPrivateProtocolGuid installed by OneCryptoBinDxe
-  # and produces gOneCryptoProtocolGuid for consumers.
-  ##
   OneCryptoPkg/OneCryptoLoaders/OneCryptoLoaderDxeByProtocol.inf {
     <LibraryClasses>
       BaseLib                     | MdePkg/Library/BaseLib/BaseLib.inf
@@ -441,6 +420,7 @@
       AssertLib                   | AdvLoggerPkg/Library/AssertLib/AssertLib.inf
   }
 
+[Components.AARCH64]
   ## OneCryptoLoaderDxeFromMm for AARCH64
   #
   # This loader fetches OneCrypto PE bytes from StandaloneMM over
@@ -478,10 +458,6 @@
       AdvancedLoggerLib           | AdvLoggerPkg/Library/AdvancedLoggerLib/Dxe/AdvancedLoggerLib.inf
       AssertLib                   | AdvLoggerPkg/Library/AssertLib/AssertLib.inf
   }
-
-  #############################################################################
-  ## AARCH64 OneCryptoBin END
-  #############################################################################
 
 [BuildOptions]
   *_*_*_CC_FLAGS = -D DISABLE_NEW_DEPRECATED_INTERFACES -D ENABLE_MD5_DEPRECATED_INTERFACES
